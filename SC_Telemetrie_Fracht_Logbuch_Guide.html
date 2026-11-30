@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SC Telemetrie &amp; Fracht-Logbuch</title>
+<meta name="description" content="Kurzanleitung für Spieler: Käufe und Verkäufe aus dem Game.log ins Fracht-Logbuch übernehmen und mit dem Kontostand-Rekorder sehen, was eine Fahrt gebracht hat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f3f6f2; --panel:#ffffff; --panel2:#e8efe8; --ink:#13201a; --muted:#5a6b60;
+    --line:#cde0d2; --accent:#1f9d55; --accent2:#c06020; --bad:#b0392c; --ok:#1f9d55;
+    --glow:rgba(31,157,85,.16); --shadow:0 2px 12px rgba(20,40,30,.08);
+    --disp:'Share Tech Mono',ui-monospace,monospace; --body:'Barlow',system-ui,sans-serif;
+  }
+  @media (prefers-color-scheme: dark){
+    :root:not([data-theme="light"]){
+      --bg:#060a07; --panel:#0d140f; --panel2:#0a110c; --ink:#d6f0df; --muted:#7d9a88;
+      --line:#1c2c22; --accent:#3ddc84; --accent2:#e8a24a; --bad:#e8775c; --ok:#3ddc84;
+      --glow:rgba(61,220,132,.14); --shadow:0 4px 22px rgba(0,0,0,.55);
+    }
+  }
+  :root[data-theme="dark"]{
+    --bg:#060a07; --panel:#0d140f; --panel2:#0a110c; --ink:#d6f0df; --muted:#7d9a88;
+    --line:#1c2c22; --accent:#3ddc84; --accent2:#e8a24a; --bad:#e8775c; --ok:#3ddc84;
+    --glow:rgba(61,220,132,.14); --shadow:0 4px 22px rgba(0,0,0,.55);
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:900px;margin:0 auto;padding:0 18px 70px}
+  .hazard{height:6px;background:repeating-linear-gradient(90deg,var(--accent) 0 18px,transparent 18px 26px);opacity:.85}
+  header{padding:34px 0 10px}
+  .eyebrow{font-family:var(--disp);letter-spacing:.24em;text-transform:uppercase;color:var(--accent);font-size:12px;margin:0 0 8px}
+  h1{font-family:var(--disp);font-weight:400;font-size:clamp(26px,5vw,42px);margin:0;line-height:1.1;letter-spacing:.01em}
+  .lede{color:var(--muted);max-width:62ch;margin:12px 0 0;font-size:16.5px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 2px}
+  .btn{font-family:var(--body);font-weight:600;font-size:13px;letter-spacing:.04em;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 14px;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:var(--accent);color:var(--accent)}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0}
+  .toc a{font-family:var(--disp);font-size:12.5px;text-decoration:none;border:1px solid var(--line);border-radius:6px;padding:5px 11px;color:var(--ink)}
+  .toc a:hover{border-color:var(--accent);color:var(--accent)}
+
+  section{margin:30px 0 0;background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);overflow:hidden}
+  .sec-h{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:1px solid var(--line);background:linear-gradient(0deg,transparent,var(--glow))}
+  .sec-h .idx{font-family:var(--disp);font-size:15px;color:var(--bg);background:var(--accent);min-width:42px;height:42px;padding:0 8px;display:grid;place-items:center;border-radius:10px;flex:0 0 auto}
+  .sec-h h2{font-family:var(--disp);font-weight:400;font-size:20px;margin:0;letter-spacing:.02em}
+  .sec-h .sub{font-size:13.5px;color:var(--muted);margin-top:2px}
+  .sec-b{padding:18px 20px}
+  .sec-b p{margin:0 0 12px}
+  .sec-b h3{font-family:var(--disp);font-weight:400;font-size:15px;letter-spacing:.04em;margin:18px 0 8px;color:var(--accent);text-transform:uppercase}
+
+  .ways{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:6px 0 16px}
+  .way{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .way .k{font-family:var(--disp);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+  .way .v{font-weight:700;font-size:17px;margin:4px 0 6px}
+  .way p{margin:0;font-size:14.5px}
+  .way a{font-weight:600}
+
+  .tablewrap{overflow-x:auto;margin:8px 0 14px;border:1px solid var(--line);border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px;min-width:520px}
+  th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+  th{font-family:var(--disp);font-weight:400;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);background:var(--panel2)}
+  tr:last-child td{border-bottom:none}
+  .pill{display:inline-block;font-size:11px;font-weight:700;border-radius:20px;padding:1px 9px;border:1px solid;white-space:nowrap}
+  .p-ok{color:var(--ok);border-color:var(--ok)} .p-mid{color:var(--accent2);border-color:var(--accent2)} .p-bad{color:var(--bad);border-color:var(--bad)}
+
+  .callout{display:flex;gap:11px;align-items:flex-start;background:var(--panel2);border-left:4px solid var(--accent);border-radius:8px;padding:12px 14px;margin:14px 0}
+  .callout.warn{border-left-color:var(--bad)} .callout.tip{border-left-color:var(--ok)}
+  .callout .lbl{font-family:var(--disp);font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);flex:0 0 auto}
+  .callout.warn .lbl{color:var(--bad)} .callout.tip .lbl{color:var(--ok)}
+  .callout p{margin:0;font-size:14.5px}
+  .callout ul{margin:6px 0 0;font-size:14.5px}
+  @media (max-width:560px){.callout{flex-direction:column;gap:4px} table{min-width:0} th,td{padding:8px 9px} .schema{padding:6px}}
+  ul{margin:4px 0 14px;padding-left:22px} li{margin:5px 0}
+  ol{margin:6px 0 14px;padding-left:24px} ol li{margin:7px 0}
+  a{color:var(--accent)}
+  code{font-family:var(--disp);font-size:.9em;background:var(--panel2);border:1px solid var(--line);border-radius:4px;padding:0 4px;overflow-wrap:anywhere}
+  pre{font-family:var(--disp);font-size:14px;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin:8px 0 14px;white-space:pre-wrap;overflow-wrap:anywhere}
+  kbd{font-family:var(--disp);font-size:13px;background:var(--panel2);border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+  .ui{font-weight:700}
+  .en{display:none!important}
+  [data-lang="en"] .de{display:none!important}
+  [data-lang="en"] .en{display:revert!important}
+
+  .schema{margin:8px 0 16px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);padding:10px;break-inside:avoid}
+  .schema svg{display:block;width:100%;height:auto}
+  .schema .cap{padding:6px 4px 0;font-size:13.5px;color:var(--muted)}
+  .sch .frame{fill:none;stroke:var(--muted);stroke-dasharray:6 5;stroke-width:1.5}
+  .sch .box{fill:var(--panel);stroke:var(--line);stroke-width:2}
+  .sch .box.main{stroke:var(--accent)}
+  .sch .box.opt{stroke:var(--accent2);stroke-dasharray:5 4}
+  .sch .t{fill:var(--ink);font-family:var(--body);font-weight:700;font-size:21px}
+  .sch .s{fill:var(--muted);font-family:var(--body);font-size:16px}
+  .sch .fl{fill:var(--muted);font-family:var(--disp);font-size:15px}
+  .sch .ar{stroke:var(--accent);stroke-width:2.5;fill:none}
+  .sch .ar.opt{stroke:var(--accent2);stroke-dasharray:6 4}
+  .sch .head{fill:var(--accent)} .sch .head.opt{fill:var(--accent2)}
+
+  @media print{.sec-h,.sec-b h3{break-after:avoid} .sec-b>p:has(+ol),.sec-b>p:has(+ul){break-after:avoid} section{overflow:visible} tr,.callout,.way,.sec-h{break-inside:avoid} .schema svg{max-width:440px;margin:0 auto} .sec-b>ol:first-child>li:first-child{break-before:avoid}}
+  footer{margin-top:34px;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:16px}
+@media print{.backlink{display:none!important}}
+</style>
+</head>
+<body>
+<div class="hazard"></div>
+<div class="wrap">
+  <header>
+  <a class="backlink" href="index.html" style="display:inline-block;margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)">&larr; <span class="de">Zum Index</span><span class="en">Back to index</span></a>
+  <span class="dl" style="float:right;font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)"><span class="de">Download: <a href="pdf/SC_Telemetrie_Fracht_Logbuch_Guide.pdf" style="font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)">PDF (DE)</a> · <a href="pdf/SC_Telemetrie_Fracht_Logbuch_Guide_EN.pdf" style="font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)">PDF (EN)</a></span><span class="en">Download: <a href="pdf/SC_Telemetrie_Fracht_Logbuch_Guide_EN.pdf" style="font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)">PDF (EN)</a> · <a href="pdf/SC_Telemetrie_Fracht_Logbuch_Guide.pdf" style="font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)">PDF (DE)</a></span></span>
+    <p class="eyebrow"><span class="de">Werkzeuge · Kurzanleitung</span><span class="en">Tools · Quick guide</span></p>
+    <h1><span class="de">Telemetrie &amp; Fracht-Logbuch</span><span class="en">Telemetry &amp; cargo ledger</span> <span style="color:var(--muted)">// Game.log</span></h1>
+    <p class="lede">
+      <span class="de">Käufe und Verkäufe aus dem Spiel ins Fracht-Logbuch übernehmen, statt sie abzutippen. Und mit dem Kontostand-Rekorder sehen, was eine Fahrt wirklich gebracht hat. Für den <a href="https://jaegerfeld.github.io/StarCitizen-Handels-Planer/">Handels-Planer</a> und das <a href="https://jaegerfeld.github.io/sc-cockpit/">SC Cockpit</a>.</span><span class="en">Take buys and sales from the game into the cargo ledger instead of typing them in. And see with the balance recorder what a run really earned. For the <a href="https://jaegerfeld.github.io/StarCitizen-Handels-Planer/">Trade Planner</a> and the <a href="https://jaegerfeld.github.io/sc-cockpit/">SC Cockpit</a>.</span>
+    </p>
+    <div class="toolbar">
+      <button class="btn" id="langBtn" type="button">EN / DE</button>
+      <button class="btn" id="themeBtn" type="button"><span class="de">Hell / Dunkel</span><span class="en">Light / Dark</span></button>
+    </div>
+    <nav class="toc">
+      <a href="#s00"><span class="de">00 · Zwei Wege</span><span class="en">00 · Two ways</span></a>
+      <a href="#s01"><span class="de">01 · Handel ins Logbuch</span><span class="en">01 · Trades into the ledger</span></a>
+      <a href="#s02"><span class="de">02 · Wenn es nachfragt</span><span class="en">02 · When it asks</span></a>
+      <a href="#s03"><span class="de">03 · Rekorder einrichten</span><span class="en">03 · Set up the recorder</span></a>
+      <a href="#s04"><span class="de">04 · Fahrt messen</span><span class="en">04 · Measure a run</span></a>
+      <a href="#s05"><span class="de">05 · Hilfe &amp; Datenschutz</span><span class="en">05 · Help &amp; privacy</span></a>
+    </nav>
+  </header>
+
+  <section id="s00">
+    <div class="sec-h"><span class="idx">00</span><div><h2><span class="de">Zwei Wege, ein Ziel</span><span class="en">Two ways, one goal</span></h2><div class="sub"><span class="de">Erst wählen, dann loslegen</span><span class="en">Choose first, then start</span></div></div></div>
+    <div class="sec-b">
+      <p><span class="de">Die Werkzeuge lesen aus zwei Quellen. Beide liegen nur auf deinem Rechner.</span><span class="en">The tools read from two sources. Both stay on your computer.</span></p>
+      <div class="ways">
+        <div class="way">
+          <div class="k"><span class="de">Weg A · ohne Installation</span><span class="en">Way A · nothing to install</span></div>
+          <div class="v"><span class="de">Nur das Game.log</span><span class="en">Game.log only</span></div>
+          <p><span class="de">Das Spiel schreibt bei jedem Start eine Textdatei. Die Webseite liest sie direkt. Damit übernimmst du Käufe und Verkäufe ins Fracht-Logbuch. <a href="#s01">Weiter mit 01</a></span><span class="en">The game writes a text file every time it starts. The web page reads it directly. That is enough to take buys and sales into the cargo ledger. <a href="#s01">Go to 01</a></span></p>
+        </div>
+        <div class="way">
+          <div class="k"><span class="de">Weg B · einmal etwa 10 Minuten</span><span class="en">Way B · about 10 minutes once</span></div>
+          <div class="v"><span class="de">Dazu der Kontostand-Rekorder</span><span class="en">Plus the balance recorder</span></div>
+          <p><span class="de">Ein kleines Programm schreibt deinen aUEC-Kontostand live mit. Damit siehst du, was eine Sitzung oder eine Fahrt gebracht hat. <a href="#s03">Weiter mit 03</a></span><span class="en">A small program records your aUEC balance live. With it you see what a session or a run earned. <a href="#s03">Go to 03</a></span></p>
+        </div>
+      </div>
+
+      <div class="schema de">
+        <svg class="sch" viewBox="0 0 520 260" role="img" aria-label="Schema: Star Citizen schreibt das Game.log, der Rekorder liest optional die Telemetrie, beides liest der Browser. Alles bleibt auf deinem Rechner.">
+          <defs><marker id="hA" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="head" d="M0,0L10,5L0,10z"/></marker><marker id="hB" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="head opt" d="M0,0L10,5L0,10z"/></marker></defs>
+          <rect class="frame" x="4" y="4" width="512" height="252" rx="14"/>
+          <text class="fl" x="16" y="28">Dein Rechner · nichts geht ins Netz</text>
+          <rect class="box main" x="14" y="100" width="128" height="66" rx="10"/>
+          <text class="t" x="78" y="129" text-anchor="middle">Star Citizen</text>
+          <text class="s" x="78" y="152" text-anchor="middle">das Spiel</text>
+          <rect class="box main" x="186" y="44" width="150" height="66" rx="10"/>
+          <text class="t" x="261" y="73" text-anchor="middle">Game.log</text>
+          <text class="s" x="261" y="96" text-anchor="middle">Textdatei · Weg A</text>
+          <rect class="box opt" x="186" y="158" width="150" height="66" rx="10"/>
+          <text class="t" x="261" y="187" text-anchor="middle">Rekorder</text>
+          <text class="s" x="261" y="210" text-anchor="middle">Telemetrie · Weg B</text>
+          <rect class="box main" x="378" y="100" width="128" height="66" rx="10"/>
+          <text class="t" x="442" y="129" text-anchor="middle">Browser</text>
+          <text class="s" x="442" y="152" text-anchor="middle">Planer / Cockpit</text>
+          <path class="ar" d="M142,120 L182,84" marker-end="url(#hA)"/>
+          <path class="ar opt" d="M142,146 L182,184" marker-end="url(#hB)"/>
+          <path class="ar" d="M336,84 L374,120" marker-end="url(#hA)"/>
+          <path class="ar opt" d="M336,184 L374,146" marker-end="url(#hB)"/>
+        </svg>
+        <div class="cap">Durchgezogen: Weg A. Gestrichelt: Weg B, nur mit Rekorder. Der Browser liest beide Dateien bei dir und schickt nichts weg.</div>
+      </div>
+      <div class="schema en">
+        <svg class="sch" viewBox="0 0 520 260" role="img" aria-label="Diagram: Star Citizen writes the Game.log, the recorder optionally reads the telemetry, the browser reads both. Everything stays on your computer.">
+          <defs><marker id="hC" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="head" d="M0,0L10,5L0,10z"/></marker><marker id="hD" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path class="head opt" d="M0,0L10,5L0,10z"/></marker></defs>
+          <rect class="frame" x="4" y="4" width="512" height="252" rx="14"/>
+          <text class="fl" x="16" y="28">Your computer · nothing goes online</text>
+          <rect class="box main" x="14" y="100" width="128" height="66" rx="10"/>
+          <text class="t" x="78" y="129" text-anchor="middle">Star Citizen</text>
+          <text class="s" x="78" y="152" text-anchor="middle">the game</text>
+          <rect class="box main" x="186" y="44" width="150" height="66" rx="10"/>
+          <text class="t" x="261" y="73" text-anchor="middle">Game.log</text>
+          <text class="s" x="261" y="96" text-anchor="middle">text file · way A</text>
+          <rect class="box opt" x="186" y="158" width="150" height="66" rx="10"/>
+          <text class="t" x="261" y="187" text-anchor="middle">Recorder</text>
+          <text class="s" x="261" y="210" text-anchor="middle">telemetry · way B</text>
+          <rect class="box main" x="378" y="100" width="128" height="66" rx="10"/>
+          <text class="t" x="442" y="129" text-anchor="middle">Browser</text>
+          <text class="s" x="442" y="152" text-anchor="middle">planner / cockpit</text>
+          <path class="ar" d="M142,120 L182,84" marker-end="url(#hC)"/>
+          <path class="ar opt" d="M142,146 L182,184" marker-end="url(#hD)"/>
+          <path class="ar" d="M336,84 L374,120" marker-end="url(#hC)"/>
+          <path class="ar opt" d="M336,184 L374,146" marker-end="url(#hD)"/>
+        </svg>
+        <div class="cap">Solid: way A. Dashed: way B, only with the recorder. The browser reads both files on your computer and sends nothing away.</div>
+      </div>
+
+      <div class="tablewrap"><table>
+        <thead><tr><th><span class="de">Was du siehst</span><span class="en">What you see</span></th><th><span class="de">Quelle</span><span class="en">Source</span></th><th><span class="de">Rekorder nötig?</span><span class="en">Recorder needed?</span></th></tr></thead>
+        <tbody>
+          <tr><td><span class="de">Käufe und Verkäufe am Warenterminal: Ware, Menge, Preis, Ort</span><span class="en">Buys and sales at the commodity terminal: commodity, amount, price, place</span></td><td>Game.log</td><td><span class="de">nein</span><span class="en">no</span></td></tr>
+          <tr><td><span class="de">Letzter Ort, letztes Schiff, letzter Absturz, verlorene Schiffe</span><span class="en">Last place, last ship, last crash, lost ships</span></td><td>Game.log</td><td><span class="de">nein</span><span class="en">no</span></td></tr>
+          <tr><td><span class="de">Kontoverlauf je Sitzung</span><span class="en">Balance history per session</span></td><td><span class="de">Telemetrie</span><span class="en">Telemetry</span></td><td><b><span class="de">ja</span><span class="en">yes</span></b></td></tr>
+          <tr><td><span class="de">Was eine Fahrt gebracht hat, mit Kauf und Verkauf beschriftet</span><span class="en">What a run earned, labelled with buys and sales</span></td><td><span class="de">Telemetrie + Game.log</span><span class="en">Telemetry + Game.log</span></td><td><b><span class="de">ja</span><span class="en">yes</span></b></td></tr>
+        </tbody>
+      </table></div>
+
+      <div class="callout"><span class="lbl"><span class="de">Stand &amp; Prüfung</span><span class="en">Status &amp; checks</span></span><div><p><span class="de">Star Citizen LIVE 4.10.3, Handels-Planer 1.41.0, SC Cockpit 0.21.0, 30.11.2026, getestet unter Windows 11. Die Marken in diesem Guide sagen, woher eine Angabe kommt:</span><span class="en">Star Citizen LIVE 4.10.3, Trade Planner 1.41.0, SC Cockpit 0.21.0, 30 Nov 2026, tested on Windows 11. The marks in this guide say where a statement comes from:</span></p>
+        <ul>
+          <li><span class="pill p-ok"><span class="de">gemessen</span><span class="en">measured</span></span> <span class="de">in eigenen Probeläufen mit 4.10.3 geprüft</span><span class="en">checked in our own test runs with 4.10.3</span></li>
+          <li><span class="pill p-mid"><span class="de">laut Doku</span><span class="en">documented</span></span> <span class="de">steht in fremder Dokumentation, nicht selbst geprüft</span><span class="en">stated in third-party documentation, not checked by us</span></li>
+          <li><span class="pill p-bad"><span class="de">ungeprüft</span><span class="en">unchecked</span></span> <span class="de">vermutet oder nicht durchgespielt</span><span class="en">assumed or not walked through</span></li>
+        </ul></div></div>
+    </div>
+  </section>
+
+  <section id="s01">
+    <div class="sec-h"><span class="idx">01</span><div><h2><span class="de">Handel ins Logbuch übernehmen</span><span class="en">Take trades into the ledger</span></h2><div class="sub"><span class="de">Weg A · nur Game.log, nichts installieren</span><span class="en">Way A · Game.log only, nothing to install</span></div></div></div>
+    <div class="sec-b">
+      <ol>
+        <li><span class="de">Öffne den <a href="https://jaegerfeld.github.io/StarCitizen-Handels-Planer/">Handels-Planer</a> und dort den Reiter <span class="ui">Sitzungen</span>. Im <a href="https://jaegerfeld.github.io/sc-cockpit/">SC Cockpit</a> findest du ihn unter <span class="ui">Pilot → Sitzungen</span>.</span><span class="en">Open the <a href="https://jaegerfeld.github.io/StarCitizen-Handels-Planer/">Trade Planner</a> and its <span class="ui">Sessions</span> tab. In the <a href="https://jaegerfeld.github.io/sc-cockpit/">SC Cockpit</a> it is under <span class="ui">Pilot → Sessions</span>.</span></li>
+        <li><span class="de">Klick <span class="ui">📁 Log-Ordner laden …</span> und wähle den Ordner <code>…\Roberts Space Industries\StarCitizen\LIVE</code>. Chrome fragt dabei „Dateien hochladen?“. So heißt dort jede Ordnerauswahl. Die Dateien bleiben trotzdem in deinem Browser.</span><span class="en">Click <span class="ui">📁 Load log folder …</span> and pick the folder <code>…\Roberts Space Industries\StarCitizen\LIVE</code>. Chrome asks “Upload files?”. That is what it calls every folder selection. The files still stay in your browser.</span></li>
+        <li><span class="de">Öffne das <span class="ui">Fracht-Logbuch</span> (im Cockpit: <span class="ui">Fracht → Logbuch</span>) und klick oben auf <span class="ui">Abgleich einschalten</span>. Ab jetzt zählen deine Käufe und Verkäufe. Ältere bleiben außen vor.</span><span class="en">Open the <span class="ui">Cargo ledger</span> (in the cockpit: <span class="ui">Cargo → Ledger</span>) and click <span class="ui">Turn on</span> at the top. From now on your buys and sales count. Older ones stay out.</span></li>
+        <li><span class="de">Spiel und handle wie immer. Danach lies im Reiter <span class="ui">Sitzungen</span> den Log-Ordner neu ein: <span class="ui">⟳ Neu einlesen</span>.</span><span class="en">Play and trade as usual. Afterwards read the log folder again in the <span class="ui">Sessions</span> tab: <span class="ui">⟳ Read again</span>.</span></li>
+        <li><span class="de">Im Logbuch steht jetzt <span class="ui">📒 Aus dem Log erkannt</span> mit jedem Kauf und Verkauf: Ware, Menge, Ort, Kisten und Preis. Klick <span class="ui">Alle übernehmen</span> oder je Zeile <span class="ui">Übernehmen</span>. Was nicht stimmt, nimmst du mit <span class="ui">Verwerfen</span> heraus.</span><span class="en">The ledger now shows <span class="ui">📒 Recognised in the log</span> with every buy and sale: commodity, amount, place, containers and price. Click <span class="ui">Take over all</span> or <span class="ui">Take over</span> per row. Anything that is wrong you remove with <span class="ui">Drop</span>.</span></li>
+      </ol>
+      <div class="callout warn"><span class="lbl"><span class="de">Eine Regel merken</span><span class="en">Remember one rule</span></span><p><span class="de">Gekaufte Ware liegt nach der Übernahme im <b>Inventar der Station</b>, verkaufte kommt von dort. Lädst du sie ins Schiff, verschiebst du sie im Logbuch selbst, per Ziehen oder Klick.</span><span class="en">After taking a buy over, the goods sit in the <b>station inventory</b>, and sold goods come from there. If you load them into a ship, move them in the ledger yourself, by drag or click.</span></p></div>
+      <div class="callout tip"><span class="lbl"><span class="de">Gut zu wissen</span><span class="en">Good to know</span></span><p><span class="de">Liest du denselben Log zweimal ein, bucht das Logbuch nichts doppelt. Jede Übernahme nimmst du mit <span class="ui">Rückgängig</span> oder <kbd>Strg</kbd> + <kbd>Z</kbd> zurück. Der Schalter <span class="ui">automatisch übernehmen</span> bucht beim Einlesen alles ohne offene Frage sofort. Ab Werk ist er aus.</span><span class="en">If you read the same log twice, the ledger books nothing twice. You take back any booking with <span class="ui">Undo</span> or <kbd>Ctrl</kbd> + <kbd>Z</kbd>. The switch <span class="ui">take over automatically</span> books everything without an open question right when the log is read. It is off by default.</span></p></div>
+    </div>
+  </section>
+
+  <section id="s02">
+    <div class="sec-h"><span class="idx">02</span><div><h2><span class="de">Wenn das Logbuch nachfragt</span><span class="en">When the ledger asks</span></h2><div class="sub"><span class="de">Das Log nennt die Ware nur als Nummer</span><span class="en">The log only names the commodity by number</span></div></div></div>
+    <div class="sec-b">
+      <p><span class="de">Eine Kaufzeile im Game.log enthält Preis, Menge und Laden, aber keinen Warennamen, nur eine Kennnummer. Fehlt dem Logbuch eine Angabe, steht in der Zeile <span class="ui">⚠ Bitte wählen</span> und daneben das passende Feld: die Ware, der Ort, die Kisten (zum Beispiel „3 × 8, 1 × 4“) oder, bei Handel direkt am Schiff, ob die Ware auf ein Schiff ging oder aus einem kam.</span><span class="en">A buy line in the Game.log holds price, amount and shop, but no commodity name, only an id number. If the ledger is missing something, the row says <span class="ui">⚠ Please choose</span> with the matching field next to it: the commodity, the place, the containers (for example “3 × 8, 1 × 4”) or, for trades made straight at the ship, whether the goods went onto a ship or came from one.</span></p>
+      <h3><span class="de">Woher das Logbuch die Ware kennt</span><span class="en">How the ledger knows the commodity</span></h3>
+      <p><span class="de">Es probiert vier Wege, in dieser Reihenfolge:</span><span class="en">It tries four ways, in this order:</span></p>
+      <ol>
+        <li><span class="de"><b>Die mitgelieferte Tabelle.</b> Jeder Bau bringt eine Liste bekannter Kennnummern mit. Stand 30.11.2026 sind es drei, von Hand geprüft: Taranit, Gold und Ranta-Dung.</span><span class="en"><b>The built-in table.</b> Every build ships a list of known ids. As of 30 Nov 2026 it holds three, checked by hand: Taranite, Gold and Ranta Dung.</span></li>
+        <li><span class="de"><b>Was dein Logbuch sich gemerkt hat.</b> Jede Übernahme merkt sich die Ware zu ihrer Kennnummer. Beim nächsten Kauf steht dann „✓ Ware von einer früheren Übernahme gemerkt.“</span><span class="en"><b>What your ledger remembered.</b> Every takeover remembers the commodity for its id. On the next buy the row says “✓ Commodity remembered from an earlier takeover.”</span></li>
+        <li><span class="de"><b>Die Warenliste des Terminals.</b> Lässt sie nur eine Ware zu, ist die Sache klar.</span><span class="en"><b>The terminal's commodity list.</b> If it only allows one commodity, the case is clear.</span></li>
+        <li><span class="de"><b>Ein Vorschlag nach dem Preis.</b> Passt der Preis je SCU an diesem Ort zu genau einer Ware in den Preisdaten, steht dort „💡 Ware nach dem Preis erkannt: …“ und die Ware ist vorgewählt.</span><span class="en"><b>A suggestion from the price.</b> If the price per SCU at this place matches exactly one commodity in the price data, the row says “💡 Commodity recognised from the price: …” and the commodity is preselected.</span></li>
+      </ol>
+      <div class="callout"><span class="lbl"><span class="de">Vorschlag prüfen</span><span class="en">Check the suggestion</span></span><p><span class="pill p-bad"><span class="de">Vermutung</span><span class="en">guess</span></span> <span class="de">Der Preisvorschlag ist eine Vermutung, denn Community-Preise können Tage alt sein. Prüf die Ware und klick in dieser Zeile einzeln <span class="ui">Übernehmen</span>. <span class="ui">Alle übernehmen</span> und die Automatik lassen solche Zeilen absichtlich stehen.</span><span class="en">The price suggestion is a guess, because community prices can be days old. Check the commodity and click <span class="ui">Take over</span> in that row. <span class="ui">Take over all</span> and the automatic mode leave such rows alone on purpose.</span></p></div>
+      <h3><span class="de">Die Tabelle wächst mit</span><span class="en">The table grows</span></h3>
+      <p><span class="de">Unten im Feld kopiert <span class="ui">gemerkte Waren-Kennnummern kopieren</span> deine gemerkten Einträge im Format der <a href="https://github.com/Jaegerfeld/StarCitizen-Handels-Planer/blob/main/waren_kennnummern.json">mitgelieferten Tabelle</a>. Landen sie dort, kennt der nächste Bau diese Waren für alle von Anfang an. So füllt sich die Tabelle nach und nach. Die Einträge enthalten nur Kennnummer, Warenname, Datum und Spielversion.</span><span class="en">At the bottom of the box, <span class="ui">copy remembered commodity ids</span> copies your remembered entries in the format of the <a href="https://github.com/Jaegerfeld/StarCitizen-Handels-Planer/blob/main/waren_kennnummern.json">built-in table</a>. Once they are in there, the next build knows these commodities for everyone from the start. That is how the table fills up step by step. The entries only hold id, commodity name, date and game version.</span></p>
+    </div>
+  </section>
+
+  <section id="s03">
+    <div class="sec-h"><span class="idx">03</span><div><h2><span class="de">Kontostand-Rekorder einrichten</span><span class="en">Set up the balance recorder</span></h2><div class="sub"><span class="de">Weg B · einmal, etwa 10 Minuten</span><span class="en">Way B · once, about 10 minutes</span></div></div></div>
+    <div class="sec-b">
+      <p><span class="de">Star Citizen bietet selbst einen Live-Datenstrom an, die <b>Telemetrie</b>. Er ist ab Werk aus und nur auf deinem eigenen Rechner erreichbar. Ein Browser kann ihn nicht direkt lesen. Das übernimmt der Rekorder: Er schreibt daraus nur Uhrzeit, Kontostand und Schiffsklasse in eine Datei. Du brauchst Windows und Python 3.10 oder neuer.</span><span class="en">Star Citizen itself offers a live data stream, the <b>telemetry</b>. It is off by default and only reachable from your own computer. A browser cannot read it directly. The recorder does that: from it, it writes only time, balance and ship class into a file. You need Windows and Python 3.10 or newer.</span></p>
+      <ol>
+        <li><span class="de"><b>Python prüfen.</b> Öffne PowerShell und tipp <code>py --version</code>. Steht dort 3.10 oder höher, geht es weiter. Sonst installiere Python von <a href="https://www.python.org/downloads/">python.org</a> und setz dabei den Haken bei „Add python.exe to PATH“. <span class="pill p-bad">ungeprüft</span> Den Weg mit frisch installiertem Python haben wir nicht selbst durchgespielt.</span><span class="en"><b>Check Python.</b> Open PowerShell and type <code>py --version</code>. If it shows 3.10 or higher, go on. Otherwise install Python from <a href="https://www.python.org/downloads/">python.org</a> and tick “Add python.exe to PATH”. <span class="pill p-bad">unchecked</span> We have not walked through the path with a freshly installed Python ourselves.</span></li>
+        <li><span class="de"><b>Paket holen.</b> Im Reiter <span class="ui">Sitzungen</span> klick <span class="ui">⬇ Kontostand-Rekorder (Windows)</span>, oder lade direkt <a href="https://jaegerfeld.github.io/StarCitizen-Handels-Planer/SC_Kontostand_Rekorder.zip">SC_Kontostand_Rekorder.zip</a>.</span><span class="en"><b>Get the package.</b> In the <span class="ui">Sessions</span> tab click <span class="ui">⬇ Balance recorder (Windows)</span>, or download <a href="https://jaegerfeld.github.io/StarCitizen-Handels-Planer/SC_Kontostand_Rekorder.zip">SC_Kontostand_Rekorder.zip</a> directly.</span></li>
+        <li><span class="de"><b>Entpacken.</b> Leg den Ordner <code>SC-Kontostand-Rekorder</code> an einen festen Platz, zum Beispiel unter Dokumente.</span><span class="en"><b>Unzip.</b> Put the folder <code>SC-Kontostand-Rekorder</code> in a fixed place, for example under Documents.</span></li>
+        <li><span class="de"><b>Einrichten.</b> Doppelklick auf <code>Telemetrie_einrichten.bat</code>. Das Fenster arbeitet drei Schritte ab: eine eigene Python-Umgebung anlegen, das Leseprogramm dafür aus dem Internet holen, die Telemetrie für dein Windows-Konto einschalten. Dein übriges Python bleibt unberührt.</span><span class="en"><b>Set up.</b> Double-click <code>Telemetrie_einrichten.bat</code>. The window works through three steps (in German): create a separate Python environment, fetch the reader for it from the internet, turn the telemetry on for your Windows account. The rest of your Python stays untouched.</span></li>
+        <li><span class="de"><b>Launcher neu starten.</b> Siehe den Kasten unten.</span><span class="en"><b>Restart the launcher.</b> See the box below.</span></li>
+      </ol>
+      <div class="callout warn"><span class="lbl"><span class="de">Häufigster Stolperstein</span><span class="en">Most common snag</span></span><p><span class="de">Die neue Einstellung sehen nur Programme, die danach starten. Der RSI Launcher läuft aber im Hintergrund weiter, auch wenn du sein Fenster schließt. Also: Rechtsklick auf das RSI-Symbol unten rechts im Infobereich der Taskleiste (eventuell hinter dem Pfeil), <span class="ui">Quit</span>, dann den Launcher neu starten. Nur das Spiel neu zu starten reicht nicht.</span><span class="en">Only programs started afterwards see the new setting. But the RSI Launcher keeps running in the background even when you close its window. So: right-click the RSI icon in the notification area at the bottom right of the taskbar (maybe behind the arrow), <span class="ui">Quit</span>, then start the launcher again. Restarting only the game is not enough.</span></p></div>
+      <h3><span class="de">Bei jedem Spielen</span><span class="en">Every time you play</span></h3>
+      <ol>
+        <li><span class="de">Doppelklick auf <code>Kontostand_aufzeichnen.bat</code>, vor oder während du spielst. Das Fenster zeigt zuerst, wohin es schreibt. Merk dir den Ort der Datei <code>kontostand.jsonl</code>.</span><span class="en">Double-click <code>Kontostand_aufzeichnen.bat</code>, before or while you play. The window first shows where it writes. Note where the file <code>kontostand.jsonl</code> is.</span></li>
+        <li><span class="de">Im Universum erscheint bei jeder Änderung eine Zeile, zum Beispiel (erfundene Zahlen):</span><span class="en">In the universe a line appears for every change, for example (made-up numbers):</span>
+<pre>19:42:10  1.250.000 aUEC
+19:48:31  1.170.000 aUEC  (-80.000 aUEC)</pre></li>
+        <li><span class="de">Lass das Fenster offen. Stürzt das Spiel ab, wartet der Rekorder einfach auf den nächsten Start. Beenden mit <kbd>Strg</kbd> + <kbd>C</kbd> oder durch Schließen des Fensters.</span><span class="en">Leave the window open. If the game crashes, the recorder simply waits for the next start. Stop it with <kbd>Ctrl</kbd> + <kbd>C</kbd> or by closing the window.</span></li>
+      </ol>
+      <p><span class="pill p-ok"><span class="de">gemessen</span><span class="en">measured</span></span> <span class="de">Der Kontostand aus dem Datenstrom stimmte in unseren Probeläufen genau mit der Anzeige im Spiel überein, beim Kaufen und Verkaufen auf die aUEC genau.</span><span class="en">In our test runs the balance from the data stream matched the in-game display exactly, to the aUEC when buying and selling.</span></p>
+    </div>
+  </section>
+
+  <section id="s04">
+    <div class="sec-h"><span class="idx">04</span><div><h2><span class="de">Kontostand ansehen, Fahrt messen</span><span class="en">See your balance, measure a run</span></h2><div class="sub"><span class="de">Was hat es wirklich gebracht?</span><span class="en">What did it really earn?</span></div></div></div>
+    <div class="sec-b">
+      <ol>
+        <li><span class="de">Im Reiter <span class="ui">Sitzungen</span>: <span class="ui">📁 Log-Ordner laden …</span> wie in 01, dann <span class="ui">💰 Kontostand-Datei laden …</span> und die <code>kontostand.jsonl</code> wählen. Chrome und Edge merken sich die Datei.</span><span class="en">In the <span class="ui">Sessions</span> tab: <span class="ui">📁 Load log folder …</span> as in 01, then <span class="ui">💰 Load balance file …</span> and pick <code>kontostand.jsonl</code>. Chrome and Edge remember the file.</span></li>
+        <li><span class="de">Die Karte <span class="ui">Zuletzt</span> zeigt den Stand am Anfang und am Ende der Sitzung und den Unterschied. In der Tabelle steht der Betrag je Sitzung in der Spalte <span class="ui">Konto</span>.</span><span class="en">The <span class="ui">Last time</span> card shows the balance at the start and the end of the session and the difference. In the table, the amount per session is in the <span class="ui">Balance</span> column.</span></li>
+        <li><span class="de">Vor einer Fahrt klick im Feld <span class="ui">⏱ Messung</span> auf <span class="ui">Messung ab jetzt</span>. Start verpasst? Klapp bei <span class="ui">Zuletzt</span> die Änderungen auf und klick bei der passenden auf <span class="ui">ab hier messen</span>.</span><span class="en">Before a run, click <span class="ui">Measure from now</span> in the <span class="ui">⏱ Measurement</span> box. Missed the start? Expand the changes under <span class="ui">Last time</span> and click <span class="ui">measure from here</span> at the right one.</span></li>
+        <li><span class="de">Kaufen, fliegen, verkaufen. Danach <span class="ui">⟳ Neu einlesen</span> und <span class="ui">Messung beenden</span>.</span><span class="en">Buy, fly, sell. Then <span class="ui">⟳ Read again</span> and <span class="ui">Stop measuring</span>.</span></li>
+      </ol>
+      <p><span class="de">Die Messung zeigt jede Kontoänderung und am Ende das Ergebnis. Änderungen, die zu einem Kauf oder Verkauf im Log passen, sind beschriftet, zum Beispiel „🛒 Kauf 24 SCU Taranit“. Was ohne Beschriftung bleibt, war kein Warenhandel am Terminal, etwa Versicherung, Tanken oder eine Prämie.</span><span class="en">The measurement lists every balance change and the result at the end. Changes that match a buy or sale in the log are labelled, for example “🛒 Buy 24 SCU Taranite”. Anything left without a label was no commodity trade at a terminal, for example insurance, fuel or a reward.</span></p>
+      <p><span class="pill p-ok"><span class="de">gemessen</span><span class="en">measured</span></span> <span class="de">Kontoänderung und Logzeile lagen in unseren Probeläufen 0 bis 3 Sekunden auseinander. Die Seite ordnet zu, wenn Richtung und Betrag stimmen und beide höchstens 90 Sekunden auseinanderliegen.</span><span class="en">In our test runs the balance change and the log line were 0 to 3 seconds apart. The page matches them when direction and amount agree and they are at most 90 seconds apart.</span></p>
+    </div>
+  </section>
+
+  <section id="s05">
+    <div class="sec-h"><span class="idx">05</span><div><h2><span class="de">Hilfe, Datenschutz, Ausschalten</span><span class="en">Help, privacy, turning it off</span></h2><div class="sub"><span class="de">Die häufigsten Fälle</span><span class="en">The most common cases</span></div></div></div>
+    <div class="sec-b">
+      <div class="tablewrap"><table>
+        <thead><tr><th><span class="de">Zeichen</span><span class="en">Sign</span></th><th><span class="de">Das hilft</span><span class="en">What helps</span></th></tr></thead>
+        <tbody>
+          <tr><td><b><span class="de">Rekorder zeigt dauerhaft „Warte auf das Spiel …“</span><span class="en">Recorder keeps showing “Warte auf das Spiel …” (waiting for the game)</span></b></td><td><span class="de">Der Datenstrom ist nicht an. Launcher über das Infobereich-Symbol beenden und neu starten (Kasten in 03).</span><span class="en">The data stream is not on. Quit the launcher from the notification area icon and start it again (box in 03).</span></td></tr>
+          <tr><td><b><span class="de">„Kontostand nicht gefunden“</span><span class="en">“Kontostand nicht gefunden” (balance not found)</span></b></td><td><span class="de">Im Menü oder Ladebildschirm normal. Bleibt es im Universum, hat ein Patch den Wert verschoben. Der Rekorder schreibt dann absichtlich nichts, bis das Programm nachgezogen ist.</span><span class="en">Normal in the menu or a loading screen. If it stays in the universe, a patch moved the value. The recorder then deliberately writes nothing until the program is updated.</span></td></tr>
+          <tr><td><b><span class="de">„grpcio fehlt“ oder „Einrichtung abgebrochen“</span><span class="en">“grpcio fehlt” or “Einrichtung abgebrochen” (setup aborted)</span></b></td><td><span class="de"><code>Telemetrie_einrichten.bat</code> noch einmal starten. Meist fehlte Internet. Ein zweiter Lauf schadet nicht.</span><span class="en">Run <code>Telemetrie_einrichten.bat</code> again. Usually there was no internet. A second run does no harm.</span></td></tr>
+          <tr><td><b><span class="de">Kein Kauf oder Verkauf im Logbuch</span><span class="en">No buy or sale in the ledger</span></b></td><td><span class="de">Ist der Abgleich eingeschaltet? Gezählt wird erst ab dem Einschalten. Nach dem Handeln den Log-Ordner neu einlesen.</span><span class="en">Is it turned on? Counting only starts when you turn it on. Read the log folder again after trading.</span></td></tr>
+          <tr><td><b><span class="de">Kontoänderung ohne Beschriftung</span><span class="en">Balance change without a label</span></b></td><td><span class="de">Log-Ordner nach der Fahrt neu laden. Versicherung, Tanken und Prämien bleiben immer ohne Beschriftung.</span><span class="en">Load the log folder again after the run. Insurance, fuel and rewards always stay unlabelled.</span></td></tr>
+          <tr><td><b><span class="de">Ordner wird nicht gemerkt</span><span class="en">Folder is not remembered</span></b></td><td><span class="de">Liegt Star Citizen unter <code>C:\Program Files</code>, lässt Chrome das Merken nicht zu. Dann lädst du den Ordner bei jedem Besuch neu.</span><span class="en">If Star Citizen is under <code>C:\Program Files</code>, Chrome does not allow remembering it. Then you load the folder on every visit.</span></td></tr>
+        </tbody>
+      </table></div>
+
+      <h3><span class="de">Datenschutz</span><span class="en">Privacy</span></h3>
+      <ul>
+        <li><span class="de">Der Datenstrom läuft nur innerhalb deines Rechners. Der Rekorder schreibt nur Uhrzeit, Kontostand und Schiffsklasse und sendet nichts ins Internet. Nur beim Einrichten lädt er sein Leseprogramm herunter.</span><span class="en">The data stream only runs inside your computer. The recorder only writes time, balance and ship class and sends nothing to the internet. Only during setup does it download its reader.</span></li>
+        <li><span class="de">Die Webseite liest Game.log und <code>kontostand.jsonl</code> nur in deinem Browser. Logbuch und Messung bleiben im Browser, nicht auf einem Server.</span><span class="en">The web page reads Game.log and <code>kontostand.jsonl</code> only in your browser. Ledger and measurement stay in the browser, not on a server.</span></li>
+        <li><span class="de"><b>Vorsicht beim Teilen:</b> Das Game.log enthält deinen Spielernamen, deinen Account und Serveradressen. Schick es nicht herum und lade es nicht in fremde Dienste.</span><span class="en"><b>Careful when sharing:</b> the Game.log contains your player name, your account and server addresses. Do not pass it around or upload it to other services.</span></li>
+      </ul>
+
+      <h3><span class="de">Ausschalten</span><span class="en">Turning it off</span></h3>
+      <p><span class="pill p-bad"><span class="de">ungeprüft</span><span class="en">unchecked</span></span> <span class="de">Diese Schritte haben wir nicht selbst durchgespielt. Sie kehren aber genau um, was die Einrichtung getan hat. Die Befehle dazu stehen in der <a href="https://github.com/Jaegerfeld/StarCitizen-Handels-Planer/blob/main/TELEMETRIE.md#ausschalten-und-entfernen">ausführlichen Beschreibung</a>.</span><span class="en">We have not walked through these steps ourselves. They undo exactly what the setup did. The commands are in the <a href="https://github.com/Jaegerfeld/StarCitizen-Handels-Planer/blob/main/TELEMETRY.md#turning-it-off-and-removing-it">detailed description</a>.</span></p>
+      <ol>
+        <li><span class="de">Die Telemetrie-Einstellung aus deinem Windows-Konto löschen, dann den Launcher wie in 03 neu starten.</span><span class="en">Delete the telemetry setting from your Windows account, then restart the launcher as in 03.</span></li>
+        <li><span class="de">Den Rekorder-Ordner, seine Python-Umgebung und die <code>kontostand.jsonl</code> löschen.</span><span class="en">Delete the recorder folder, its Python environment and <code>kontostand.jsonl</code>.</span></li>
+        <li><span class="de">Im Fracht-Logbuch <span class="ui">Abgleich ausschalten</span>, eine Messung mit <span class="ui">Messung verwerfen</span> entfernen.</span><span class="en">In the cargo ledger, <span class="ui">Turn off</span>; remove a measurement with <span class="ui">Discard measurement</span>.</span></li>
+      </ol>
+
+      <h3><span class="de">Noch nicht geprüft</span><span class="en">Not checked yet</span></h3>
+      <ul>
+        <li><span class="pill p-bad"><span class="de">ungeprüft</span><span class="en">unchecked</span></span> <span class="de"><b>Leistung:</b> Ob der Datenstrom das Spiel merklich bremst, haben wir nicht gemessen. Im Probelauf ist uns nichts aufgefallen.</span><span class="en"><b>Performance:</b> we have not measured whether the data stream noticeably slows the game. We noticed nothing in our test.</span></li>
+        <li><span class="pill p-bad"><span class="de">ungeprüft</span><span class="en">unchecked</span></span> <span class="de"><b>Handel direkt am Schiff:</b> Ein Merkmal im Log scheint das anzuzeigen. Das stützt bisher nur ein einzelner Verkauf. Deshalb fragt das Logbuch hier immer nach.</span><span class="en"><b>Trading straight at the ship:</b> a flag in the log seems to show this. So far only a single sale supports it. That is why the ledger always asks here.</span></li>
+        <li><span class="pill p-mid"><span class="de">laut Doku</span><span class="en">documented</span></span> <span class="de"><b>Ab Star Citizen 5.0</b> soll eine Zeile in der <code>user.cfg</code> die Telemetrie einschalten. 5.0 war am 30.11.2026 noch nicht LIVE, geprüft ist das nicht.</span><span class="en"><b>From Star Citizen 5.0</b> a line in <code>user.cfg</code> is meant to turn the telemetry on. 5.0 was not LIVE yet on 30 Nov 2026, so this is not checked.</span></li>
+        <li><span class="de"><b>Nach Patches:</b> Ob sich die Kennnummern der Waren oder die Lage des Kontostands im Datenstrom ändern, wissen wir nicht. Der Rekorder meldet das, statt falsche Zahlen zu schreiben.</span><span class="en"><b>After patches:</b> we do not know whether commodity ids or the position of the balance in the data stream change. The recorder reports that instead of writing wrong numbers.</span></li>
+      </ul>
+
+      <h3><span class="de">Mehr dazu</span><span class="en">More</span></h3>
+      <ul>
+        <li><span class="de"><a href="https://github.com/Jaegerfeld/StarCitizen-Handels-Planer/blob/main/TELEMETRIE.md">Telemetrie und Game.log, ausführlich</a>: alle Einstellungen, Fehlermeldungen und was genau gelesen wird</span><span class="en"><a href="https://github.com/Jaegerfeld/StarCitizen-Handels-Planer/blob/main/TELEMETRY.md">Telemetry and Game.log in detail</a>: all settings, error messages and exactly what is read</span></li>
+        <li><span class="de"><a href="https://github.com/Jaegerfeld/StarCitizen-Handels-Planer/blob/main/ANLEITUNG.md">Anleitung des Handels-Planers</a> mit dem Tutorial „Fracht verbuchen“</span><span class="en"><a href="https://github.com/Jaegerfeld/StarCitizen-Handels-Planer/blob/main/MANUAL.md">Trade Planner manual</a> with the cargo ledger tutorial</span></li>
+        <li><span class="de"><a href="https://gameglass.gg/games/star-citizen/data">GameGlass: Star Citizen data</a>, die Doku des Datenstroms</span><span class="en"><a href="https://gameglass.gg/games/star-citizen/data">GameGlass: Star Citizen data</a>, the documentation of the data stream</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p><span class="de">Inoffizielle Fan-Anleitung, nicht mit Cloud Imperium Games oder GameGlass verbunden. Star Citizen® ist eine Marke von CIG. Alle Zahlen in Beispielen sind erfunden. Alle Angaben ohne Gewähr, Stand 30.11.2026.</span><span class="en">Unofficial fan guide, not affiliated with Cloud Imperium Games or GameGlass. Star Citizen® is a trademark of CIG. All numbers in examples are made up. No guarantee, as of 30 Nov 2026.</span></p>
+  </footer>
+</div>
+<script>
+  (function(){
+    var root=document.documentElement;
+    try{var th=localStorage.getItem('scTeleTheme'); if(th)root.setAttribute('data-theme',th);}catch(e){}
+    var q=(location.search.match(/[?&]lang=(de|en)\b/)||[])[1];
+    try{var l=q||localStorage.getItem('scTeleLang'); if(l==='en'){root.setAttribute('data-lang','en');root.setAttribute('lang','en');}}catch(e){if(q==='en'){root.setAttribute('data-lang','en');root.setAttribute('lang','en');}}
+    document.getElementById('themeBtn').addEventListener('click',function(){
+      var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
+      root.setAttribute('data-theme',n); try{localStorage.setItem('scTeleTheme',n);}catch(e){}
+    });
+    document.getElementById('langBtn').addEventListener('click',function(){
+      var en=root.getAttribute('data-lang')==='en';
+      if(en){root.removeAttribute('data-lang');root.setAttribute('lang','de');}
+      else{root.setAttribute('data-lang','en');root.setAttribute('lang','en');}
+      try{localStorage.setItem('scTeleLang',en?'de':'en');}catch(e){}
+    });
+  })();
+</script>
+</body>
+</html>
