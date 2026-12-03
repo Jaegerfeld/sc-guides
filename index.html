@@ -238,7 +238,7 @@
   <div class="grp">
     <span class="idx">04</span>
     <h2><span class="de">Planer &amp; Tools</span><span class="en">Planners &amp; Tools</span></h2>
-    <span class="cnt"><span class="de">4 Planer · 1 Tool · 2 Anleitungen</span><span class="en">4 planners · 1 tool · 2 guides</span></span>
+    <span class="cnt"><span class="de">4 Planer · 1 Tool · 2 Anleitungen · 1 Flyer</span><span class="en">4 planners · 1 tool · 2 guides · 1 flyer</span></span>
   </div>
   <h3 class="subh"><span class="de">Planer</span><span class="en">Planners</span></h3>
   <div class="grid">
@@ -286,6 +286,12 @@
       <h3><span class="de">Telemetrie &amp; Fracht-Logbuch</span><span class="en">Telemetry &amp; cargo ledger</span></h3>
       <p><span class="de">Käufe und Verkäufe aus dem Game.log ins Fracht-Logbuch übernehmen, mit dem Kontostand-Rekorder eine Fahrt messen, Schiff und Vitalwerte live im SC Cockpit. Kurz und ohne Vorwissen.</span><span class="en">Take buys and sales from the Game.log into the cargo ledger, measure a run with the balance recorder, ship and vitals live in the SC Cockpit. Short and with no prior knowledge.</span></p>
       <span class="tag"><span class="de">Anleitung · Werkzeuge</span><span class="en">Guide · Tools</span></span>
+    </a>
+    <a class="card" href="flyer/SC_Cockpit_Flyer.pdf" data-en="flyer/SC_Cockpit_Flyer_EN.pdf" target="_blank" rel="noopener">
+      <span class="ico">🧭</span>
+      <h3><span class="de">SC Cockpit · Flyer</span><span class="en">SC Cockpit · flyer</span></h3>
+      <p><span class="de">Was das SC Cockpit kann und was es aus Game.log und Telemetrie macht: Bordanzeige, Kontobewegungen mit Grund, Fracht-Logbuch, Sitzungen, Ruf. Mit Screenshots aus einer echten Sitzung.</span><span class="en">What the SC Cockpit does and what it makes of the Game.log and the telemetry: live board, balance changes with a reason, cargo ledger, sessions, reputation. With screenshots from a real session.</span></p>
+      <span class="tag"><span class="de">Flyer · PDF, 3 Seiten</span><span class="en">Flyer · PDF, 3 pages</span></span>
     </a>
   </div>
 
@@ -411,6 +417,7 @@
 <li><b>SC Voice Pack Einrichtung</b> &mdash; <a href="pdf/SC_Voice_Pack_Einrichtung_Guide.pdf">PDF (DE)</a> · <a href="pdf/SC_Voice_Pack_Einrichtung_Guide_EN.pdf">PDF (EN)</a></li>
 <li><b>Vanduul-Tech Smugglers</b> &mdash; <a href="pdf/SC_Vanduul_Tech_Smugglers_Guide.pdf">PDF (DE)</a> · <a href="pdf/SC_Vanduul_Tech_Smugglers_Guide_EN.pdf">PDF (EN)</a></li>
     </ul>
+    <p style="margin:14px 0 4px"><b><span class="de">SC Cockpit · Flyer (PDF, 3 Seiten)</span><span class="en">SC Cockpit · flyer (PDF, 3 pages)</span></b> &mdash; <a href="flyer/SC_Cockpit_Flyer.pdf">PDF (DE)</a> · <a href="flyer/SC_Cockpit_Flyer_EN.pdf">PDF (EN)</a></p>
     <p style="margin:14px 0 4px"><b><span class="de">Schiffs-Flyer (PDF, DE, je 5 Seiten)</span><span class="en">Ship flyers (PDF, German, 5 pages each)</span></b></p>
     <ul style="margin:0;padding-left:20px">
 <li><a href="flyer/SC_Aegis_Javelin_Flyer.pdf">Aegis Javelin</a> · <a href="flyer/SC_Aegis_Nautilus_Flyer.pdf">Aegis Nautilus</a> · <a href="flyer/SC_Aegis_Vulcan_Flyer.pdf">Aegis Vulcan</a> · <a href="flyer/SC_Anvil_Legionnaire_Flyer.pdf">Anvil Legionnaire</a> · <a href="flyer/SC_Anvil_Liberator_Flyer.pdf">Anvil Liberator</a></li>
@@ -420,7 +427,7 @@
   </div>
 
   <footer>
-    <p><span class="de">19 Guides + 4 Planer + 1 Tool + 14 Schiffs-Flyer · zweisprachig (DE/EN). Inoffiziell, nicht mit CIG verbunden. Star Citizen® ist eine Marke von CIG. Alle Angaben ohne Gewähr.</span><span class="en">19 guides + 4 planners + 1 tool + 14 ship flyers · bilingual (DE/EN). Unofficial, not affiliated with CIG. Star Citizen® is a trademark of CIG. All information without guarantee.</span></p>
+    <p><span class="de">19 Guides + 4 Planer + 1 Tool + Cockpit-Flyer + 14 Schiffs-Flyer · zweisprachig (DE/EN). Inoffiziell, nicht mit CIG verbunden. Star Citizen® ist eine Marke von CIG. Alle Angaben ohne Gewähr.</span><span class="en">19 guides + 4 planners + 1 tool + cockpit flyer + 14 ship flyers · bilingual (DE/EN). Unofficial, not affiliated with CIG. Star Citizen® is a trademark of CIG. All information without guarantee.</span></p>
   </footer>
 </div>
 
@@ -435,13 +442,19 @@
       root.setAttribute('data-theme',next);
       try{localStorage.setItem('scHubTheme',next);}catch(e){}
     });
-    // lang
+    // lang; links with data-en open the English file in the English view
+    function hrefs(){var en=root.getAttribute('data-lang')==='en';
+      Array.prototype.forEach.call(document.querySelectorAll('a[data-en]'),function(a){
+        if(!a.getAttribute('data-de')) a.setAttribute('data-de',a.getAttribute('href'));
+        a.setAttribute('href',en?a.getAttribute('data-en'):a.getAttribute('data-de'));});}
     try{var l=localStorage.getItem('scHubLang'); if(l==='en') root.setAttribute('data-lang','en');}catch(e){}
+    hrefs();
     document.getElementById('langBtn').addEventListener('click',function(){
       var en=root.getAttribute('data-lang')==='en';
       if(en){root.removeAttribute('data-lang');root.setAttribute('lang','de');}
       else{root.setAttribute('data-lang','en');root.setAttribute('lang','en');}
       try{localStorage.setItem('scHubLang',en?'de':'en');}catch(e){}
+      hrefs();
     });
   })();
 </script>
