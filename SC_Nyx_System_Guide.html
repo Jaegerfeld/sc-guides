@@ -1,0 +1,281 @@
+<title>Nyx-System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#eef1ee; --panel:#ffffff; --panel2:#e5ebe5; --line:#c9d4cb;
+  --ink:#111812; --dim:#5c685e; --acid:#2f8f3a; --acid-bd:#3aa346;
+  --danger:#b3301f; --danger-bg:#f3dcd6; --intel:#256fb0; --intel-bg:#dbe8f4;
+  --stripe:rgba(47,143,58,.15);
+  --shadow:0 1px 0 rgba(0,0,0,.04), 0 8px 24px rgba(20,50,25,.09);
+  --sans:'Barlow',system-ui,sans-serif; --disp:'Oxanium',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0f0c; --panel:#141b16; --panel2:#0f1511; --line:#28352c; --ink:#e6efe8; --dim:#9db0a2;
+    --acid:#6fe36a; --acid-bd:#3f8f3f; --danger:#f0563a; --danger-bg:#2a1310;
+    --intel:#5aa6f0; --intel-bg:#0f1f2e;
+    --stripe:rgba(111,227,106,.10); --shadow:0 1px 0 rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.55);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0f0c; --panel:#141b16; --panel2:#0f1511; --line:#28352c; --ink:#e6efe8; --dim:#9db0a2;
+  --acid:#6fe36a; --acid-bd:#3f8f3f; --danger:#f0563a; --danger-bg:#2a1310;
+  --intel:#5aa6f0; --intel-bg:#0f1f2e;
+  --stripe:rgba(111,227,106,.10); --shadow:0 1px 0 rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1.1;margin:0;font-weight:600;letter-spacing:.01em}
+a{color:var(--acid)}
+:focus-visible{outline:2px solid var(--acid);outline-offset:2px;border-radius:3px}
+.mono{font-family:var(--mono)}
+
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--acid-bd) 0 16px,transparent 16px 32px);opacity:.85}
+
+header{background:var(--panel2);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 84% -25%,var(--stripe),transparent 60%);pointer-events:none}
+.head-in{padding:26px 0 24px;position:relative;z-index:1}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acid);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-family:var(--disp);font-size:clamp(30px,6vw,54px);font-weight:700;text-transform:uppercase;margin:8px 0 6px;letter-spacing:.02em}
+.lede{color:var(--dim);font-size:clamp(15px,2.3vw,18px);max-width:62ch;font-weight:500}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;flex-wrap:wrap}
+.controls{display:flex;gap:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--panel)}
+.seg button{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.05em;background:transparent;border:0;color:var(--dim);padding:7px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--acid);color:#04170a}
+
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:22px 0}
+.ro{background:var(--panel);padding:13px 15px}
+.ro .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.ro .v{font-family:var(--disp);font-size:18px;font-weight:600;margin-top:3px}
+.ro .v.pay{color:var(--acid)}
+
+section{padding:30px 0;border-top:1px solid var(--line)}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.sec-h .idx{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--acid);border:1px solid var(--acid-bd);border-radius:6px;padding:2px 8px;flex:none}
+h2{font-size:clamp(21px,3.4vw,28px)}
+.sec-h p{margin:4px 0 0;color:var(--dim);font-size:14px}
+p{margin:0 0 12px}
+.prose{max-width:66ch}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px;box-shadow:var(--shadow)}
+.card h3{font-size:16px;margin-bottom:9px;display:flex;gap:9px;align-items:center}
+.card p{margin:0;color:var(--dim);font-size:14px}
+
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.check li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px}
+.check li::before{content:"▣";color:var(--acid);font-size:14px;line-height:1.5;flex:none}
+.check .must::before{content:"◆";color:var(--danger)}
+.check b{font-weight:600}
+.check small{display:block;color:var(--dim);font-size:12.5px;line-height:1.4}
+
+.phase{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:18px 0;border-top:1px dashed var(--line)}
+.phase:first-of-type{border-top:0}
+.pnum{font-family:var(--disp);font-weight:700;font-size:28px;color:var(--acid);line-height:1;width:2.2ch;text-align:right}
+.pnum small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--dim);margin-top:6px;font-weight:500}
+.pbody h3{font-size:18px;margin-bottom:4px}
+.pobj{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;color:var(--intel);text-transform:uppercase;margin-bottom:10px}
+.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px}
+.steps li{font-size:14.5px}
+.steps li::marker{color:var(--acid);font-family:var(--mono);font-weight:700}
+
+.callout{border-left:4px solid var(--acid);background:var(--panel2);border-radius:0 9px 9px 0;padding:11px 14px;margin:12px 0;font-size:13.8px}
+.callout.danger{border-left-color:var(--danger);background:var(--danger-bg)}
+.callout.intel{border-left-color:var(--intel);background:var(--intel-bg)}
+.callout .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:3px}
+.callout.danger .lbl{color:var(--danger)} .callout.intel .lbl{color:var(--intel)} .callout .lbl.acid{color:var(--acid)}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:var(--panel2)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--panel2)}
+td .n{font-family:var(--mono);font-weight:700;color:var(--acid)}
+
+.traps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.trap{background:var(--danger-bg);border:1px solid var(--line);border-left:4px solid var(--danger);border-radius:0 9px 9px 0;padding:12px 14px}
+.trap>b{font-family:var(--disp);font-weight:600;font-size:14.5px;display:block;margin-bottom:3px}
+.trap span{font-size:13px;color:var(--dim)}
+
+.src{font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:6px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:12.5px}
+.disc{font-family:var(--mono);font-size:11px;letter-spacing:.03em;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin-top:14px}
+
+.en{display:none!important}
+[data-lang="en"] .de{display:none!important}
+[data-lang="en"] .en{display:revert!important}
+[data-lang="en"] .check small.en{display:block!important}
+@media (max-width:620px){.phase{gap:12px}.pnum{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.backlink{display:none!important}}
+</style>
+<style>
+.rk{font-family:var(--mono);font-size:12px;font-weight:700;white-space:nowrap}
+.sub td{font-size:13px}
+td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+.line-h{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--acid);background:var(--panel)!important}
+@media print{.sec-h{break-after:avoid}.phase,.card,.trap,.callout,tr{break-inside:avoid}}
+</style>
+
+<style>
+.tier{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:5px;padding:1px 5px;white-space:nowrap}
+.t-leg{color:#fff;background:#8a4fd1;border-color:#8a4fd1}.t-epi{color:#fff;background:#c0602a;border-color:#c0602a}
+.t-rar{color:var(--intel);border-color:var(--intel)}.t-unc{color:var(--acid);border-color:var(--acid-bd)}.t-com{color:var(--dim)}
+.ore{display:inline-block;margin:0 10px 3px 0;white-space:nowrap}
+.own{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
+.o-pa{color:var(--intel)}.o-out{color:var(--danger)}.o-cfp{color:var(--intel)}.o-hh{color:var(--danger)}.o-rr{color:var(--acid)}.o-xt{color:#a35bd6}.o-uee{color:var(--dim)}
+.disp{font-family:var(--mono);font-size:10.5px;color:var(--danger);white-space:nowrap}
+td.svc{font-family:var(--mono);font-size:12px;white-space:nowrap}
+.fac h3 .own{margin-left:auto}
+.fac dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:8px 0 0;font-size:13.5px}
+.fac dt{color:var(--dim);font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;padding-top:2px}
+.fac dd{margin:0}
+@media print{.pb{break-before:page}.sec-h{break-after:avoid}.phase,.card,.trap,.callout,tr{break-inside:avoid}}
+</style>
+
+<div class="hazard"></div>
+<header>
+  <a class="backlink" href="index.html" style="display:inline-block;margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)">&larr; <span class="de">Zum Index</span><span class="en">Back to index</span></a>
+  <span class="dl" style="float:right;font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)"><span class="de">Download: <a href="pdf/SC_Nyx_System_Guide.pdf" style="font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)">PDF (DE)</a> · <a href="pdf/SC_Nyx_System_Guide_EN.pdf" style="font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)">PDF (EN)</a></span><span class="en">Download: <a href="pdf/SC_Nyx_System_Guide_EN.pdf" style="font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)">PDF (EN)</a> · <a href="pdf/SC_Nyx_System_Guide.pdf" style="font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)">PDF (DE)</a></span></span>
+  <div class="wrap head-in">
+    <div class="eyebrow"><span>🪨</span> <span class="de">Nyx-System · Levski · Asteroidenringe · Ressourcen</span><span class="en">Nyx System · Levski · Asteroid rings · Resources</span></div>
+    <h1><span class="de">Nyx-System</span><span class="en">Nyx System</span></h1>
+    <p class="lede">
+      <span class="de">Feldhandbuch für das System außerhalb des UEE: wer in Levski und den Ringen das Sagen hat, wer dir Aufträge gibt, wo du landen und tanken kannst, was du abbauen kannst und was Nyx sonst noch bietet.</span><span class="en">Field handbook for the system outside the UEE: who runs Levski and the rings, who gives you contracts, where you can land and refuel, what you can mine and what else Nyx has to offer.</span>
+    </p>
+    <div class="topbar">
+      <div class="eyebrow mono" style="letter-spacing:.12em"><span class="de">Stand 4.10.3 · Spieldaten + Gemeinschaftsdaten</span><span class="en">As of 4.10.3 · game data + community data</span></div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Sprache / Language"><button id="de" aria-pressed="true">DE</button><button id="en" aria-pressed="false">EN</button></div>
+        <div class="seg" role="group" aria-label="Theme"><button id="t-light" aria-pressed="false" title="Hell">☀</button><button id="t-dark" aria-pressed="false" title="Dunkel">☾</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="readout" aria-label="Systemdaten">
+    <div class="ro"><div class="k"><span class="de">Gesetz</span><span class="en">Law</span></div><div class="v"><span class="de">kein UEE</span><span class="en">no UEE</span></div></div>
+    <div class="ro"><div class="k"><span class="de">Sprungpunkte</span><span class="en">Jump points</span></div><div class="v">Stanton · Pyro</div></div>
+    <div class="ro"><div class="k"><span class="de">Landezone</span><span class="en">Landing zone</span></div><div class="v">Levski (Delamar)</div></div>
+    <div class="ro"><div class="k"><span class="de">Nur hier</span><span class="en">Only here</span></div><div class="v">Lindinium · Savrilium</div></div>
+    <div class="ro"><div class="k"><span class="de">Stand</span><span class="en">As of</span></div><div class="v pay">4.10.3 LIVE</div></div>
+  </div>
+
+  <section style="border-top:0;padding-top:6px">
+    <div class="prose">
+      <p class="de"><b>Was das ist:</b> Nyx gehört nicht zum UEE. Laut Spieltext leben in <b>Levski</b>, einer alten Bergbauanlage im Inneren des Asteroiden <b>Delamar</b>, UEE-Gegner, politische Radikale und Kriminelle. Die <b>People's Alliance</b> verwaltet Levski und vier Raststationen in den beiden Asteroidenringen <b>Glaciem Ring</b> und <b>Keeger Belt</b>. In den Ringen sitzen auch die <b>Moraine</b>, eine Bande mit eigenen Asteroiden-Basen. Die drei Planeten Nyx I–III haben in den Spieldaten keine Orte zum Landen. Nyx ist ein Ringsystem: Bergbau, Bergung und Kampf finden fast alle im Asteroidenfeld statt.</p>
+      <p class="en"><b>What this is:</b> Nyx is not part of the UEE. According to the game text, <b>Levski</b>, an old mining facility inside the asteroid <b>Delamar</b>, is home to anti-UEE activists, political radicals and criminals. The <b>People's Alliance</b> runs Levski and four rest stops in the two asteroid rings, <b>Glaciem Ring</b> and <b>Keeger Belt</b>. The rings are also home to the <b>Moraine</b>, a gang with its own asteroid bases. The three planets Nyx I–III have no landing sites in the game data. Nyx is a ring system: mining, salvage and combat almost all happen in the asteroid fields.</p>
+    </div>
+    <div class="callout intel"><span class="lbl"><span class="de">Vertiefung in eigenen Guides</span><span class="en">Deep dives in their own guides</span></span><span class="de">InterSec-Aufträge gegen Vanduul und Shattered Blade: <a href="SC_Vanduul_Incursion_Guide.html">Vanduul Incursion</a> · Koop-Flottenoperation: <a href="SC_Tactical_Strike_Groups_Guide.html">Tactical Strike Groups</a> · Operation Rock Breaker im Keeger Belt: <a href="SC_QV_Breaker_Stations_Guide.html">QV Breaker Stations</a> · Vanduul-Teile-Schmuggler: <a href="SC_Vanduul_Tech_Smugglers_Guide.html">Vanduul Tech Smugglers</a> · Bergbau-Technik: <a href="SC_Mining_Guide.html">Mining</a> · Bergung: <a href="SC_Salvage_Guide.html">Salvage</a>.</span><span class="en">InterSec contracts against the Vanduul and the Shattered Blade: <a href="SC_Vanduul_Incursion_Guide.html">Vanduul Incursion</a> · co-op fleet operation: <a href="SC_Tactical_Strike_Groups_Guide.html">Tactical Strike Groups</a> · Operation Rock Breaker in the Keeger Belt: <a href="SC_QV_Breaker_Stations_Guide.html">QV Breaker Stations</a> · Vanduul parts smugglers: <a href="SC_Vanduul_Tech_Smugglers_Guide.html">Vanduul Tech Smugglers</a> · mining technique: <a href="SC_Mining_Guide.html">Mining</a> · salvage: <a href="SC_Salvage_Guide.html">Salvage</a>.</span></div>
+    <div class="callout"><span class="lbl acid"><span class="de">Woher die Angaben stammen</span><span class="en">Where the data comes from</span></span><span class="de">Orte, Fraktionstexte, Ruf-Leitern und Lagerstätten stammen aus den <b>Spieldaten 4.10.3</b>. Die Aufträge kommen aus der Missionsliste der Spieldaten 4.10 (über sc-market.space). Stationen und ihre Dienste stammen von <b>UEX</b> (Gemeinschaftsdaten).</span><span class="en">Locations, faction texts, reputation ladders and deposits come from the <b>4.10.3 game data</b>. Contracts come from the 4.10 game mission list (via sc-market.space). Stations and their services come from <b>UEX</b> (community data).</span></div>
+  </section>
+
+  <section class="pb">
+    <div class="sec-h"><span class="idx">F</span><div><h2><span class="de">Wer in Nyx wer ist</span><span class="en">Who is who in Nyx</span></h2><p><span class="de">Beschreibungen nach der Ruf-Ansicht und den Auftragstexten im Spiel.</span><span class="en">Descriptions follow the in-game reputation screen and contract texts.</span></p></div></div>
+    <div class="grid g2">
+      <div class="card fac"><h3>People's Alliance · Recco Battaglia <span class="own o-pa">People's Alliance</span></h3><p><span class="de">Die People's Alliance („Stronger When United“) verwaltet Levski und die Raststationen. Ihre Aufträge vergibt Recco Battaglia: frühere Bergarbeiterin, nach einem Unfall vom UEE und der United Resource Workers enttäuscht, koordiniert heute die Auftragnehmer der Alliance.</span><span class="en">The People's Alliance ("Stronger When United") runs Levski and the rest stops. Its contracts come from Recco Battaglia: a former miner, disillusioned with the UEE and the United Resource Workers after an accident, who now coordinates contractors for the Alliance.</span></p><dl><dt><span class="de">Aufträge</span><span class="en">Contracts</span></dt><dd><span class="de">36, alle legal: Bergbau, Erz-Scans, vermisste Crews, Blackbox-Bergung, Einsätze gegen die Moraine, eine Geschichte um die „Blinding Hope“</span><span class="en">36, all legal: mining, ore scans, missing crews, black box recovery, jobs against the Moraine, a story around the "Blinding Hope"</span></dd><dt><span class="de">Ruf</span><span class="en">Rep</span></dt><dd><span class="de">eigene Leiter mit 6 Stufen, bis 69.600</span><span class="en">own ladder with 6 steps, up to 69,600</span></dd><dt><span class="de">Baupläne</span><span class="en">Blueprints</span></dt><dd><span class="de">31 Aufträge geben einen Bauplan</span><span class="en">31 contracts award a blueprint</span></dd><dt><span class="de">Treffpunkt</span><span class="en">Where</span></dt><dd><span class="de">Levski</span><span class="en">Levski</span></dd></dl></div>
+      <div class="card fac"><h3>InterSec Defense Solutions <span class="own o-uee">InterSec</span></h3><p><span class="de">Rüstungsdienstleister mit langer Zusammenarbeit mit dem UEE-Militär, Sitz Mars. In Nyx kämpft InterSec gegen die Vanduul, gegen Terroristen und für Schiffe der People's Alliance.</span><span class="en">Defense contractor with a long record of working with the UEE military, based on Mars. In Nyx, InterSec fights the Vanduul and terrorists and protects People's Alliance ships.</span></p><dl><dt><span class="de">Aufträge</span><span class="en">Contracts</span></dt><dd><span class="de">17, alle legal: Vanduul-Ziele, Patrouillen, Eskorte, Bombenangriffe</span><span class="en">17, all legal: Vanduul targets, patrols, escorts, bombing runs</span></dd><dt><span class="de">Ruf</span><span class="en">Rep</span></dt><dd><span class="de">Auftragnehmer-Leiter</span><span class="en">Contractor ladder</span></dd><dt><span class="de">Baupläne</span><span class="en">Blueprints</span></dt><dd><span class="de">14 Aufträge geben einen Bauplan</span><span class="en">14 contracts award a blueprint</span></dd><dt><span class="de">Lohn</span><span class="en">Pay</span></dt><dd><span class="de">bis 175.000 aUEC</span><span class="en">up to 175,000 aUEC</span></dd></dl></div>
+      <div class="card fac"><h3>Headhunters <span class="own o-hh">Headhunters</span></h3><p><span class="de">Die Bande aus Pyro arbeitet auch in Nyx. Laut Ruf-Ansicht eine der ältesten Banden in Pyro, als wortgetreu bekannt. Leitung: Kima „Bats“ Farrell.</span><span class="en">The Pyro gang also works in Nyx. According to the reputation screen one of the oldest gangs in Pyro, known for keeping their word. Leader: Kima "Bats" Farrell.</span></p><dl><dt><span class="de">Aufträge</span><span class="en">Contracts</span></dt><dd><span class="de">56, alle illegal: Hinterhalte, Überfälle, Verteidigung gegen Söldner, Patrouillen</span><span class="en">56, all illegal: ambushes, raids, defending against mercenaries, patrols</span></dd><dt><span class="de">Ruf</span><span class="en">Rep</span></dt><dd><span class="de">Auftragnehmer-Leiter, dieselbe wie in Pyro</span><span class="en">Contractor ladder, the same as in Pyro</span></dd><dt><span class="de">Treffpunkt</span><span class="en">Where</span></dt><dd><span class="de">Aufträge im mobiGlas</span><span class="en">Contracts in mobiGlas</span></dd></dl></div>
+      <div class="card fac"><h3>Moraine <span class="own o-out">Moraine</span></h3><p><span class="de">Bande in den Asteroidenringen mit eigenen Asteroiden-Basen im Glaciem Ring und im Keeger Belt. Laut den Auftragstexten der People's Alliance greift sie immer öfter Bergbau-Crews an. In Nyx vor allem Gegner.</span><span class="en">Gang in the asteroid rings with its own asteroid bases in the Glaciem Ring and the Keeger Belt. According to People's Alliance contract texts it attacks mining crews more and more often. In Nyx mostly an enemy.</span></p><dl><dt><span class="de">Aufträge</span><span class="en">Contracts</span></dt><dd><span class="de">keine eigenen Aufträge in den Missionsdaten</span><span class="en">no contracts of its own in the mission data</span></dd><dt><span class="de">Orte</span><span class="en">Where</span></dt><dd><span class="de">Moraine Base und Asteroiden-Basen in beiden Ringen</span><span class="en">Moraine Base and asteroid bases in both rings</span></dd></dl></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="idx">R</span><div><h2><span class="de">Ruf in Nyx</span><span class="en">Reputation in Nyx</span></h2><p><span class="de">Keine zwei Lager wie in Pyro: die meisten Leitern laufen nebeneinander.</span><span class="en">No two camps as in Pyro: most ladders run side by side.</span></p></div></div>
+    <div class="grid g2">
+      <div class="card"><h3>⛏ <span class="de">Battaglia-Leiter</span><span class="en">Battaglia ladder</span></h3><p><span class="de">Recco Battaglia hat eine eigene Leiter, getrennt von allen Firmen. Stufen ab 0, 2.400, 6.000, 10.800, 30.000 und 69.600 Ruf. Ein Auftrag bringt laut Missionsdaten bis zu +1.000.</span><span class="en">Recco Battaglia has her own ladder, separate from all companies. Steps from 0, 2,400, 6,000, 10,800, 30,000 and 69,600 reputation. According to the mission data, one contract gives up to +1,000.</span></p></div>
+      <div class="card"><h3>⚖ <span class="de">Legal und illegal</span><span class="en">Legal and illegal</span></h3><p><span class="de">Headhunters, Dead Saints, Vaughn und Bit Zeros vergeben in Nyx nur illegale Aufträge. Wer sie annimmt, arbeitet oft gegen Söldner und Sicherheitsfirmen, für die andere Spieler gerade fliegen. Die Firmen-Leitern (InterSec, Eckhart, CFP, Headhunters) geben in Nyx bis zu +300 je Auftrag.</span><span class="en">Headhunters, Dead Saints, Vaughn and Bit Zeros only hand out illegal contracts in Nyx. Taking them often puts you against mercenaries and security firms that other players are flying for. The company ladders (InterSec, Eckhart, CFP, Headhunters) give up to +300 per contract in Nyx.</span></p></div>
+    </div>
+    <div class="callout"><span class="lbl acid"><span class="de">Nur vor Ort</span><span class="en">Only on site</span></span><span class="de">Seit 4.9 lassen sich Aufträge nur im eigenen System annehmen. Nyx-Aufträge siehst du erst, wenn du in Nyx bist.</span><span class="en">Since 4.9 contracts can only be accepted in the system you are in. You only see Nyx contracts once you are in Nyx.</span></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="idx">A</span><div><h2><span class="de">Auftraggeber in Nyx</span><span class="en">Contract givers in Nyx</span></h2><p><span class="de">Anzahl = Auftragsvarianten in den Missionsdaten 4.10.</span><span class="en">Count = contract variants in the 4.10 mission data.</span></p></div></div>
+    <div class="tablewrap"><table class="sub"><thead><tr><th><span class="de">Auftraggeber</span><span class="en">Giver</span></th><th style="text-align:right"><span class="de">Anzahl</span><span class="en">Count</span></th><th><span class="de">Was</span><span class="en">What</span></th></tr></thead><tbody><tr><td><b>Headhunters</b></td><td class="num">56</td><td><span class="de">illegal: Hinterhalte, Überfälle, Verteidigung</span><span class="en">illegal: ambushes, raids, defense</span></td></tr><tr><td><b>Recco Battaglia (People's Alliance)</b></td><td class="num">36</td><td><span class="de">Bergbau, Suche, Bergung, Moraine; 31 mit Bauplan</span><span class="en">mining, search, recovery, Moraine; 31 with blueprint</span></td></tr><tr><td><b>Eckhart Security</b></td><td class="num">31</td><td><span class="de">Hinterhalte, Personenschutz, Fracht zurückholen; 6 mit Bauplan</span><span class="en">ambushes, protection details, cargo recovery; 6 with blueprint</span></td></tr><tr><td><b>United Wayfarers Club</b></td><td class="num">27</td><td><span class="de">Betankungsaufträge</span><span class="en">Refuelling jobs</span></td></tr><tr><td><b>Shubin Interstellar</b></td><td class="num">24</td><td><span class="de">Erz-Ankauf (Schiff, Hand); 22 mit Bauplan</span><span class="en">Ore purchase orders (ship, hand); 22 with blueprint</span></td></tr><tr><td><b>Citizens for Prosperity</b></td><td class="num">23</td><td><span class="de">Patrouillen, Konvois schützen, Notrufe; 6 mit Bauplan</span><span class="en">Patrols, convoy protection, distress calls; 6 with blueprint</span></td></tr><tr><td><b>Hockrow Agency</b></td><td class="num">22</td><td><span class="de">Vermisste suchen, Lieferungen; bis 34.000 aUEC</span><span class="en">Find missing people, deliveries; up to 34,000 aUEC</span></td></tr><tr><td><b>Dead Saints</b></td><td class="num">21</td><td><span class="de">illegal: Ware zurückholen, Aufräumen; 6 mit Bauplan</span><span class="en">illegal: retrieve goods, clean-up jobs; 6 with blueprint</span></td></tr><tr><td><b>InterSec Defense Solutions</b></td><td class="num">17</td><td><span class="de">Vanduul, Patrouillen, Eskorte; 14 mit Bauplan; bis 175.000 aUEC</span><span class="en">Vanduul, patrols, escorts; 14 with blueprint; up to 175,000 aUEC</span></td></tr><tr><td><b>Vaughn</b></td><td class="num">17</td><td><span class="de">illegal: Kampf und Ermittlung; bis 175.000 aUEC</span><span class="en">illegal: combat and investigation; up to 175,000 aUEC</span></td></tr><tr><td><b>Foxwell Enforcement</b></td><td class="num">16</td><td><span class="de">Schutz und Eskorte Stufe Gelb/Orange/Rot</span><span class="en">Protection and escort, yellow/orange/red level</span></td></tr><tr><td><b>Bit Zeros</b></td><td class="num">15</td><td><span class="de">illegal: Lieferungen; alle 15 mit Bauplan</span><span class="en">illegal: deliveries; all 15 with blueprint</span></td></tr><tr><td><b>FTL Courier</b></td><td class="num">14</td><td><span class="de">Kurier und Lieferung</span><span class="en">Courier and delivery</span></td></tr><tr><td><b>Adagio Holdings</b></td><td class="num">13</td><td><span class="de">Bergung</span><span class="en">Salvage</span></td></tr><tr><td><b>Covalex Independent Contractors</b></td><td class="num">11</td><td><span class="de">Lieferung, Fracht, Kampf; bis 50.250 aUEC</span><span class="en">Delivery, hauling, combat; up to 50,250 aUEC</span></td></tr><tr><td><b>Bounty Hunters Guild</b></td><td class="num">10</td><td><span class="de">Kopfgeld; 7 mit Bauplan; bis 175.000 aUEC</span><span class="en">Bounties; 7 with blueprint; up to 175,000 aUEC</span></td></tr><tr><td><b>Red Wind Linehaul · Ling Family · Highpoint</b></td><td class="num">9 · 6 · 1</td><td><span class="de">Fracht, Fracht bergen, Jagd</span><span class="en">Hauling, cargo recovery, hunting</span></td></tr></tbody></table></div>
+    <div class="callout"><span class="lbl acid"><span class="de">Wie gezählt</span><span class="en">How counted</span></span><span class="de">341 Aufträge tragen in den Missionsdaten Nyx als System; 8 davon haben keinen lesbaren Auftraggeber und fehlen in der Tabelle. Die 36 Battaglia-Aufträge tragen kein System; sie stehen hier, weil die Ruf-Ansicht Recco Battaglia Nyx zuordnet. Lohn steht nur da, wo die Daten einen Betrag nennen; er ist eine Obergrenze, kein Durchschnitt.</span><span class="en">341 contracts list Nyx as their system in the mission data; 8 of them have no readable giver and are left out of the table. The 36 Battaglia contracts list no system; they are included because the reputation screen places Recco Battaglia in Nyx. Pay is shown only where the data gives an amount; it is an upper limit, not an average.</span></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="idx">S</span><div><h2><span class="de">Stationen und Landezone</span><span class="en">Stations and landing zone</span></h2><p><span class="de">Betreiber, Waffenruhe und Dienste laut UEX (Gemeinschaftsdaten, 05.12.2026).</span><span class="en">Operator, armistice and services per UEX (community data, 5 Dec 2026).</span></p></div></div>
+    <div class="tablewrap"><table class="sub"><thead><tr><th>Station</th><th><span class="de">Lage</span><span class="en">Location</span></th><th><span class="de">Betreiber</span><span class="en">Operator</span></th><th><span class="de">Dienste</span><span class="en">Services</span></th></tr></thead><tbody><tr><td><b>Levski</b> <span class="tier t-com"><span class="de">Waffenruhe</span><span class="en">armistice</span></span></td><td><span class="de">im Asteroiden Delamar</span><span class="en">inside the asteroid Delamar</span></td><td><span class="own o-pa">People's Alliance</span></td><td><span class="de">Raffinerie · Reparatur · Tanken · Klinik · Handel</span><span class="en">refinery · repair · fuel · clinic · trade</span></td></tr><tr><td><b>People's Service Station Alpha</b></td><td><span class="de">Asteroidenring</span><span class="en">asteroid ring</span></td><td><span class="own o-pa">People's Alliance</span></td><td><span class="de">Raffinerie · Reparatur · Tanken · Klinik · Handel</span><span class="en">refinery · repair · fuel · clinic · trade</span></td></tr><tr><td><b>People's Service Station Delta</b></td><td><span class="de">Asteroidenring</span><span class="en">asteroid ring</span></td><td><span class="own o-pa">People's Alliance</span></td><td><span class="de">Raffinerie · Reparatur · Tanken · Klinik · Handel</span><span class="en">refinery · repair · fuel · clinic · trade</span></td></tr><tr><td><b>People's Service Station Theta</b></td><td><span class="de">Asteroidenring</span><span class="en">asteroid ring</span></td><td><span class="own o-pa">People's Alliance</span></td><td><span class="de">Raffinerie · Reparatur · Tanken · Klinik · Handel</span><span class="en">refinery · repair · fuel · clinic · trade</span></td></tr><tr><td><b>People's Service Station Lambda</b></td><td><span class="de">Asteroidenring</span><span class="en">asteroid ring</span></td><td><span class="own o-pa">People's Alliance</span></td><td><span class="de">Raffinerie · Reparatur · Tanken · Klinik · Handel</span><span class="en">refinery · repair · fuel · clinic · trade</span></td></tr><tr><td><b>Stanton Gateway</b> <span class="tier t-com"><span class="de">Waffenruhe</span><span class="en">armistice</span></span></td><td><span class="de">Sprungpunkt nach Stanton</span><span class="en">Jump point to Stanton</span></td><td><span class="own o-uee">–</span></td><td><span class="de">Raffinerie · Reparatur · Tanken · Klinik · Handel</span><span class="en">refinery · repair · fuel · clinic · trade</span></td></tr><tr><td><b>Pyro Gateway</b> <span class="tier t-com"><span class="de">Waffenruhe</span><span class="en">armistice</span></span></td><td><span class="de">Sprungpunkt nach Pyro</span><span class="en">Jump point to Pyro</span></td><td><span class="own o-uee">–</span></td><td><span class="de">Raffinerie · Reparatur · Tanken · Klinik · Handel</span><span class="en">refinery · repair · fuel · clinic · trade</span></td></tr></tbody></table></div>
+    <div class="callout intel"><span class="lbl"><span class="de">Gut zu wissen</span><span class="en">Good to know</span></span><span class="de">Laut UEX hat jede Station in Nyx eine Raffinerie. Waffenruhe gilt laut UEX nur in Levski und an den beiden Gateways, an den People's Service Stations nicht. Levski hat mit dem Mercy Hospital ein Krankenhaus, die Raststationen je eine Klinik. Die People's Service Stations liegen laut Spieltext in den Ringen; welche in welchem Ring liegt, ist hier nicht geprüft.</span><span class="en">According to UEX every station in Nyx has a refinery. Per UEX, armistice applies only in Levski and at the two gateways, not at the People's Service Stations. Levski has a hospital, Mercy Hospital; each rest stop has a clinic. According to the game text, the People's Service Stations sit in the rings; which one is in which ring is not checked here.</span></div>
+    <div class="callout danger"><span class="lbl"><span class="de">Keine Dienste</span><span class="en">No services</span></span><span class="de">Moraine-Basen, Asteroiden-Bergbaubasen und die QV-Stationen (Breaker, Extraction, Logistics) sind Einsatzorte, keine Häfen. Dort wird geschossen.</span><span class="en">Moraine bases, asteroid mining bases and the QV stations (Breaker, Extraction, Logistics) are mission sites, not ports. Expect shooting there.</span></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="idx">◆</span><div><h2><span class="de">Besondere Inhalte</span><span class="en">Special content</span></h2><p><span class="de">Was Nyx zu bieten hat.</span><span class="en">What Nyx has to offer.</span></p></div></div>
+    <div class="grid g2">
+      <div class="card"><h3>🛡 Vanduul Incursion</h3><p><span class="de">InterSec-Vertragsreihe gegen die Vanduul und die Shattered Blade. → <a href="SC_Vanduul_Incursion_Guide.html">Guide</a></span><span class="en">InterSec contract line against the Vanduul and the Shattered Blade. → <a href="SC_Vanduul_Incursion_Guide.html">Guide</a></span></p></div>
+      <div class="card"><h3>🎯 Tactical Strike Groups</h3><p><span class="de">Koop-Schiffskampf in fünf Phasen, von der Idris-Verteidigung bis zum Vanduul-Mauler. Belohnung: Baupläne. → <a href="SC_Tactical_Strike_Groups_Guide.html">Guide</a></span><span class="en">Co-op ship combat in five phases, from the Idris defense to the Vanduul Mauler. Reward: blueprints. → <a href="SC_Tactical_Strike_Groups_Guide.html">Guide</a></span></p></div>
+      <div class="card"><h3>❄ Operation Rock Breaker</h3><p><span class="de">Eine vereiste QV-Station im Keeger Belt wieder starten und mit ihrem Laser einen Asteroiden aufbrechen. FPS, Bergbau, Rätsel. → <a href="SC_QV_Breaker_Stations_Guide.html">Guide</a></span><span class="en">Restart a frozen QV station in the Keeger Belt and crack an asteroid open with its laser. FPS, mining, puzzles. → <a href="SC_QV_Breaker_Stations_Guide.html">Guide</a></span></p></div>
+      <div class="card"><h3>🗡 Vanduul Tech Smugglers</h3><p><span class="de">InterSec-Ermittlung an der belagerten Old-QV-Station, Fortsetzung des Onyx-Falls. → <a href="SC_Vanduul_Tech_Smugglers_Guide.html">Guide</a></span><span class="en">InterSec investigation at the besieged Old QV station, sequel to the Onyx case. → <a href="SC_Vanduul_Tech_Smugglers_Guide.html">Guide</a></span></p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="idx">M</span><div><h2><span class="de">Ressourcen und Bergbau</span><span class="en">Resources and mining</span></h2><p><span class="de">Lagerstätten laut Spieldaten 4.10.3. Seltenheit wie im Spiel eingestuft.</span><span class="en">Deposits per 4.10.3 game data. Rarity as classified in game.</span></p></div></div>
+    <div class="grid g2">
+      <div class="card"><h3>💎 <span class="de">Nur in Nyx</span><span class="en">Only in Nyx</span></h3><p><span class="de"><b>Savrilium</b> (legendär) und <b>Lindinium</b> (episch) kommen in den Spieldaten nur in Nyx vor, in beiden Ringen.</span><span class="en"><b>Savrilium</b> (legendary) and <b>Lindinium</b> (epic) appear in the game data only in Nyx, in both rings.</span></p></div>
+      <div class="card"><h3>🚫 <span class="de">Kein Quantainium, kein Boden-Bergbau</span><span class="en">No Quantainium, no surface mining</span></h3><p><span class="de">Quantainium gibt es nur in Stanton. Für Nyx enthalten die Spieldaten nur die beiden Ringe als Lagerstätten; Erz für ROC oder Handabbau ist dort nicht eingetragen.</span><span class="en">Quantainium is only found in Stanton. For Nyx the game data lists only the two rings as deposits; no ROC or hand-mining ore is listed there.</span></p></div>
+    </div>
+    <div class="tablewrap" style="margin-top:14px"><table class="sub"><thead><tr><th><span class="de">Ring</span><span class="en">Ring</span></th><th><span class="de">Gestein (Schiff)</span><span class="en">Rock (ship)</span></th></tr></thead><tbody><tr><td><b>Glaciem Ring</b></td><td><span class="ore">Ice <span class="tier t-com"><span class="de">häufig</span><span class="en">common</span></span></span><span class="ore">Iron <span class="tier t-com"><span class="de">häufig</span><span class="en">common</span></span></span><span class="ore">Torite <span class="tier t-unc"><span class="de">ungewöhnlich</span><span class="en">uncommon</span></span></span><span class="ore">Bexalite <span class="tier t-rar"><span class="de">selten</span><span class="en">rare</span></span></span><span class="ore">Lindinium <span class="tier t-epi"><span class="de">episch</span><span class="en">epic</span></span></span><span class="ore">Savrilium <span class="tier t-leg"><span class="de">legendär</span><span class="en">legendary</span></span></span></td></tr><tr><td><b>Keeger Belt</b></td><td><span class="ore">Ice <span class="tier t-com"><span class="de">häufig</span><span class="en">common</span></span></span><span class="ore">Aluminum <span class="tier t-com"><span class="de">häufig</span><span class="en">common</span></span></span><span class="ore">Torite <span class="tier t-unc"><span class="de">ungewöhnlich</span><span class="en">uncommon</span></span></span><span class="ore">Bexalite <span class="tier t-rar"><span class="de">selten</span><span class="en">rare</span></span></span><span class="ore">Lindinium <span class="tier t-epi"><span class="de">episch</span><span class="en">epic</span></span></span><span class="ore">Savrilium <span class="tier t-leg"><span class="de">legendär</span><span class="en">legendary</span></span></span></td></tr></tbody></table></div>
+    <div class="callout intel"><span class="lbl"><span class="de">Erz loswerden</span><span class="en">Selling ore</span></span><span class="de">Raffinerien laut UEX: Levski, alle vier People's Service Stations und beide Gateways. Shubin Interstellar kauft Erz auch per Auftrag an (22 von 24 mit Bauplan). In den Ringen liegen auch Schrottteile und Wracks zum Bergen (siehe <a href="SC_Salvage_Guide.html">Salvage</a>). Auf Delamar gibt es private Bergbau-Claims (Mining Claim #…); was dort liegt, steht nicht in den Lagerstätten-Daten.</span><span class="en">Refineries per UEX: Levski, all four People's Service Stations and both gateways. Shubin Interstellar also buys ore by contract (22 of 24 with blueprints). The rings also hold scrap pieces and wrecks to salvage (see <a href="SC_Salvage_Guide.html">Salvage</a>). Delamar has private mining claims (Mining Claim #…); what they hold is not in the deposit data.</span></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="idx">✕</span><div><h2><span class="de">Gefahren und Stolpersteine</span><span class="en">Hazards and pitfalls</span></h2></div></div>
+    <div class="traps"><div class="trap"><b><span class="de">Kein UEE</span><span class="en">No UEE</span></b><span class="de">Kein UEE-Recht, keine UEE-Polizei. Waffenruhe laut UEX nur in Levski und an den Gateways.</span><span class="en">No UEE law, no UEE police. Armistice per UEX only in Levski and at the gateways.</span></div><div class="trap"><b><span class="de">Moraine</span><span class="en">Moraine</span></b><span class="de">Die Bande greift laut Auftragstexten Bergbau-Crews in den Ringen an. Nicht allein und nicht unbewaffnet abbauen.</span><span class="en">According to contract texts, the gang attacks mining crews in the rings. Don't mine alone or unarmed.</span></div><div class="trap"><b><span class="de">Vanduul</span><span class="en">Vanduul</span></b><span class="de">InterSec kämpft in Nyx gegen Vanduul-Schiffe. Wer InterSec-Aufträge annimmt, trifft auf sie.</span><span class="en">InterSec fights Vanduul ships in Nyx. Take InterSec contracts and you will meet them.</span></div><div class="trap"><b><span class="de">Dichte Felder</span><span class="en">Dense fields</span></b><span class="de">Delamar liegt laut Spieltext tief in einem dichten Asteroiden-Cluster. Im Feld langsam fliegen.</span><span class="en">According to the game text, Delamar is hidden deep within a thick asteroid cluster. Fly slowly inside the field.</span></div><div class="trap"><b><span class="de">Aufträge fehlen</span><span class="en">Contracts missing</span></b><span class="de">Nyx-Aufträge erscheinen nur, wenn du in Nyx bist (seit 4.9).</span><span class="en">Nyx contracts only appear while you are in Nyx (since 4.9).</span></div><div class="trap"><b><span class="de">Planeten leer</span><span class="en">Planets empty</span></b><span class="de">Nyx I–III haben in den Spieldaten keine Orte. Wer dort landen will, fliegt umsonst.</span><span class="en">Nyx I–III have no locations in the game data. Flying there to land is a wasted trip.</span></div></div>
+    <div class="callout"><span class="lbl acid"><span class="de">Weitere Sprungpunkte in den Daten</span><span class="en">More jump points in the data</span></span><span class="de">Die Spieldaten kennen auch Sprungpunkte von Nyx nach Bremen, Castra, Odin, Tohil und Virgil. UEX führt nur die Gateways nach Stanton und Pyro. Ob weitere Sprünge offen sind, ist hier nicht geprüft.</span><span class="en">The game data also knows jump points from Nyx to Bremen, Castra, Odin, Tohil and Virgil. UEX lists only the gateways to Stanton and Pyro. Whether more jumps are open is not checked here.</span></div>
+    <div class="callout danger"><span class="lbl"><span class="de">Patch 5.0</span><span class="en">Patch 5.0</span></span><span class="de">Für 5.0 sind neue Auftragstafeln angekündigt (lokal, regional, systemweit). Wie Aufträge in Nyx angenommen werden, kann sich damit ändern. Was genau, ist nicht bekannt; dieser Guide gilt für 4.10.3.</span><span class="en">New contract boards (local, regional, system-wide) are announced for 5.0. How contracts are taken in Nyx may change with it. What exactly is not known; this guide covers 4.10.3.</span></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="idx">↗</span><div><h2><span class="de">Quellen</span><span class="en">Sources</span></h2><p><span class="de">Spieldaten 4.10.3-LIVE.13165946, Missionsdaten 4.10, Gemeinschaftsdaten. Stand 05.12.2026.</span><span class="en">Game data 4.10.3-LIVE.13165946, mission data 4.10, community data. As of 5 Dec 2026.</span></p></div></div>
+    <div class="src">
+      <span><span class="de">Spieldaten 4.10.3 (Data.p4k): Orte, Ruf-Ansicht und Auftragstexte, Ruf-Leitern, Lagerstätten je Asteroidenring – eigene Auswertung</span><span class="en">Game data 4.10.3 (Data.p4k): locations, reputation screens and contract texts, reputation ladders, deposits per asteroid ring – own analysis</span></span>
+      <a href="https://sc-market.space" target="_blank" rel="noopener">sc-market.space — <span class="de">Missionsdaten 4.10 LIVE (Auftraggeber, Ruf, Baupläne, Lohn)</span><span class="en">mission data 4.10 LIVE (givers, rep, blueprints, pay)</span> ↗</a>
+      <a href="https://uexcorp.space" target="_blank" rel="noopener">UEX — <span class="de">Stationen, Dienste, Waffenruhe</span><span class="en">stations, services, armistice</span> ↗</a>
+      <a href="https://starcitizen.tools/Nyx_system" target="_blank" rel="noopener">Star Citizen Wiki — Nyx system ↗</a>
+      <a href="https://starcitizen.tools/Levski" target="_blank" rel="noopener">Star Citizen Wiki — Levski ↗</a>
+      <a href="https://starcitizen.tools/Update:Star_Citizen_Alpha_5.0.0" target="_blank" rel="noopener">Star Citizen Wiki — Alpha 5.0.0 (<span class="de">angekündigt</span><span class="en">announced</span>) ↗</a>
+    </div>
+    <div class="disc"><span class="de">Inoffizielles Fan-Handbuch. Nicht mit Cloud Imperium Games verbunden. Stand: Patch 4.10.3 LIVE (12/2026). Orte und Dienste können sich ändern. Star Citizen® ist eine Marke von CIG. Alle Angaben ohne Gewähr.</span><span class="en">Unofficial fan handbook. Not affiliated with Cloud Imperium Games. As of patch 4.10.3 LIVE (12/2026). Locations and services can change. Star Citizen® is a trademark of CIG. All data without warranty.</span></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span class="de">Feldhandbuch · Nyx-System · Akte Nyx, o7</span>
+  <span class="en">Field handbook · Nyx System · Nyx file, o7</span>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, main=document.body;
+  function setLang(l){ main.setAttribute('data-lang',l);
+    document.getElementById('de').setAttribute('aria-pressed', l==='de');
+    document.getElementById('en').setAttribute('aria-pressed', l==='en');
+    root.setAttribute('lang', l); try{localStorage.setItem('nx_lang',l);}catch(e){}
+  }
+  document.getElementById('de').addEventListener('click',function(){setLang('de');});
+  document.getElementById('en').addEventListener('click',function(){setLang('en');});
+  var sl='de'; try{sl=localStorage.getItem('nx_lang')||'de';}catch(e){} setLang(sl);
+  function setTheme(t){ if(t) root.setAttribute('data-theme',t); else root.removeAttribute('data-theme');
+    document.getElementById('t-light').setAttribute('aria-pressed', t==='light');
+    document.getElementById('t-dark').setAttribute('aria-pressed', t==='dark');
+    try{ t?localStorage.setItem('nx_theme',t):localStorage.removeItem('nx_theme'); }catch(e){}
+  }
+  document.getElementById('t-light').addEventListener('click',function(){ setTheme(root.getAttribute('data-theme')==='light'?null:'light'); });
+  document.getElementById('t-dark').addEventListener('click',function(){ setTheme(root.getAttribute('data-theme')==='dark'?null:'dark'); });
+  var st=null; try{st=localStorage.getItem('nx_theme');}catch(e){} if(st) setTheme(st);
+})();
+</script>
