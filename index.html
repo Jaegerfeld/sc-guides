@@ -475,7 +475,7 @@
       Array.prototype.forEach.call(document.querySelectorAll('a[data-en]'),function(a){
         if(!a.getAttribute('data-de')) a.setAttribute('data-de',a.getAttribute('href'));
         a.setAttribute('href',en?a.getAttribute('data-en'):a.getAttribute('data-de'));});}
-    try{var l=localStorage.getItem('scHubLang'); if(l==='en') root.setAttribute('data-lang','en');}catch(e){}
+    try{var l=((location.search.match(/[?&]lang=(de|en)\b/)||[])[1]||localStorage.getItem('scHubLang')||(/^de/i.test(navigator.language||'')?'de':'en')); if(l==='en') root.setAttribute('data-lang','en');}catch(e){}
     hrefs();
     document.getElementById('langBtn').addEventListener('click',function(){
       var en=root.getAttribute('data-lang')==='en';

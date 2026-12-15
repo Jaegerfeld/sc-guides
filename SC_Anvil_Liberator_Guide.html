@@ -313,7 +313,7 @@ td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
   }
   document.getElementById('de').addEventListener('click',function(){setLang('de');});
   document.getElementById('en').addEventListener('click',function(){setLang('en');});
-  var sl='de'; try{sl=localStorage.getItem('lib_lang')||'de';}catch(e){} setLang(sl);
+  var sl='de'; try{sl=((location.search.match(/[?&]lang=(de|en)\b/)||[])[1]||localStorage.getItem('lib_lang')||(/^de/i.test(navigator.language||'')?'de':'en'))||'de';}catch(e){} setLang(sl);
   function setTheme(t){ if(t) root.setAttribute('data-theme',t); else root.removeAttribute('data-theme');
     document.getElementById('t-light').setAttribute('aria-pressed', t==='light');
     document.getElementById('t-dark').setAttribute('aria-pressed', t==='dark');
