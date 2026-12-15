@@ -364,7 +364,7 @@
     var root=document.documentElement;
     try{var th=localStorage.getItem('scTeleTheme'); if(th)root.setAttribute('data-theme',th);}catch(e){}
     var q=(location.search.match(/[?&]lang=(de|en)\b/)||[])[1];
-    try{var l=q||localStorage.getItem('scTeleLang'); if(l==='en'){root.setAttribute('data-lang','en');root.setAttribute('lang','en');}}catch(e){if(q==='en'){root.setAttribute('data-lang','en');root.setAttribute('lang','en');}}
+    try{var l=q||((location.search.match(/[?&]lang=(de|en)\b/)||[])[1]||localStorage.getItem('scTeleLang')||(/^de/i.test(navigator.language||'')?'de':'en')); if(l==='en'){root.setAttribute('data-lang','en');root.setAttribute('lang','en');}}catch(e){if(q==='en'){root.setAttribute('data-lang','en');root.setAttribute('lang','en');}}
     document.getElementById('themeBtn').addEventListener('click',function(){
       var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
       root.setAttribute('data-theme',n); try{localStorage.setItem('scTeleTheme',n);}catch(e){}

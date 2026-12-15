@@ -112,7 +112,7 @@
   (function(){
     var root=document.documentElement;
     try{var th=localStorage.getItem('scStickTheme'); if(th)root.setAttribute('data-theme',th);}catch(e){}
-    try{var l=localStorage.getItem('scStickLang'); if(l==='en'){root.setAttribute('data-lang','en');root.setAttribute('lang','en');}}catch(e){}
+    try{var l=((location.search.match(/[?&]lang=(de|en)\b/)||[])[1]||localStorage.getItem('scStickLang')||(/^de/i.test(navigator.language||'')?'de':'en')); if(l==='en'){root.setAttribute('data-lang','en');root.setAttribute('lang','en');}}catch(e){}
     document.getElementById('themeBtn').addEventListener('click',function(){
       var n=root.getAttribute('data-theme')==='dark'?'light':'dark';
       root.setAttribute('data-theme',n); try{localStorage.setItem('scStickTheme',n);}catch(e){}

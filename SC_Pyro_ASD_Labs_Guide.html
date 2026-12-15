@@ -471,7 +471,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);fon
   }
   document.getElementById('de').addEventListener('click',function(){setLang('de');});
   document.getElementById('en').addEventListener('click',function(){setLang('en');});
-  var savedL='de'; try{savedL=localStorage.getItem('pyro_asd_lang')||'de';}catch(e){}
+  var savedL='de'; try{savedL=((location.search.match(/[?&]lang=(de|en)\b/)||[])[1]||localStorage.getItem('pyro_asd_lang')||(/^de/i.test(navigator.language||'')?'de':'en'))||'de';}catch(e){}
   setLang(savedL);
   // theme (explicit override; default follows system)
   function setTheme(t){
