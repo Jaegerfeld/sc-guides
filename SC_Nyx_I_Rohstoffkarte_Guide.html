@@ -449,7 +449,7 @@ var _sl=setLang;setLang=function(l){_sl(l);mDraw();mCheck();};
 var ZELLEN=[], ZG=1.0, zf=document.getElementById('zf'), gz=document.getElementById('g-z');
 var ZR=[];ZELLEN.forEach(function(c){for(var o in c.r) if(ZR.indexOf(o)<0) ZR.push(o);});ZR.sort();
 function zfOpts(){var v=zf.value;zf.innerHTML='<option value="">'+T('alle Rohstoffe','all resources')+' ('+ZELLEN.length+' '+T('Zellen','cells')+')</option>'+ZR.map(function(o){return '<option>'+esc(o)+'</option>';}).join('');zf.value=v;zf.disabled=!ZELLEN.length;}
-function zw(c){var f=zf.value,w=0,h=0;for(var o in c.r){if(!f||f===o){w+=c.r[o][0];h=h||c.r[o][4];}}return [w,h];}
+function zw(c){var f=zf.value,h=0;for(var o in c.r){if(!f||f===o)h=h||c.r[o][4];}return [f?(c.r[f]?c.r[f][0]:0):c.g,h];}
 function zDraw(){gz.innerHTML='';ZELLEN.forEach(function(c){var x=zw(c);if(!x[0])return;
   var x0=c.i*360/c.n,y0=c.b*ZG;el('rect',{x:x0,y:y0,width:360/c.n,height:ZG,'class':'zelle'+(x[1]?' hot':''),'fill-opacity':Math.min(.8,.18+.14*x[0])},gz);
   // a 1° cell is only ~2 px wide on the whole planet: marker in its centre so it stays visible
