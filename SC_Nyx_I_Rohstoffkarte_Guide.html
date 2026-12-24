@@ -159,6 +159,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);fon
 .hotlist b{font-family:var(--mono);font-size:12px}
 .mapbar select{font:13px var(--sans);min-height:36px;border-radius:8px;border:1px solid var(--line);background:var(--panel);color:var(--ink);padding:4px 8px}
 .mein{fill:#d58cff;stroke:#111;stroke-width:.25}
+.mein-n{font:600 2.6px var(--sans);fill:#e9c4ff;paint-order:stroke;stroke:#000;stroke-width:.55;pointer-events:none}
 .mapgrid{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:16px;align-items:start}
 @media (max-width:980px){.mapgrid{grid-template-columns:1fr}}
 .melde{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px 0;box-shadow:var(--shadow)}
@@ -390,6 +391,7 @@ function show(lat,lon){last=[lat,lon];var s=sample(lat,lon); if(!s){ro.innerHTML
   var wid=near.filter(function(x){return x.f.w&&!x.f.s;});
   if(wid.length&&!s.wet) h+='<dt>'+T('Achtung','Caution')+'</dt><dd class="warn">'+T(wid.length+' Fund(e) im Umkreis von 60 km passen nicht zur Gesteinskarte – hier eher nach den Funden richten.',wid.length+' find(s) within 60 km contradict the rock map – go by the finds here.')+'</dd>';
   h+='<dt>'+T('Funde','Finds')+'</dt><dd>'+(near.length?near.slice(0,4).map(function(x){return esc(x.f.n)+(x.f.s?' <span class="lv">'+T('gemeldet','reported')+'</span>':'')+' <span class="hint">'+km(x.d)+'</span>';}).join(' · ')+(near.length>4?' <span class="hint">+'+(near.length-4)+'</span>':''):'<span class="hint">'+T('keiner im Umkreis von 60 km','none within 60 km')+'</span>')+'</dd>';
+  if(window.__mine) h+=window.__mine(lat,lonS);
   if(window.__zelle) h+=window.__zelle(lat,lonS);
   var nb=BASEN.map(function(b){return {b:b,d:dist(lat,lonS,b.lat,b.lon)};}).sort(function(a,b){return a.d-b.d;})[0];
   h+='<dt>'+T('Basis','Base')+'</dt><dd>'+esc(nb.b.n)+' <span class="hint">'+km(nb.d)+'</span></dd></dl>';
@@ -425,6 +427,9 @@ function mCheck(){var c=mCoords(),sel=mSel(),tier=document.getElementById('m-tie
   mWhy.textContent=ok?'':(c.lat===undefined?T('Erst eine Stelle wählen: auf die Karte klicken oder Werte eintippen.','First choose a spot: click the map or type the values.'):T('Dann mindestens einen Rohstoff, eine Pflanze oder ein Tier angeben.','Then pick at least one resource, plant or animal.'));
   if(c.lat!==undefined&&document.activeElement&&(document.activeElement===mLat||document.activeElement===mLon)){var p=[c.lat,c.lon];pinned=p;pin.setAttribute('cx',X(p[1]));pin.setAttribute('cy',Y(p[0]));pin.style.display='';show(p[0],p[1]);}}
 ['input','change'].forEach(function(ev){document.getElementById('melde').addEventListener(ev,mCheck);});
+window.__mine=function(lat,lon){var a=mLoad().map(function(f){return {f:f,d:dist(lat,lon,f.lat,f.lon)};}).filter(function(x){return x.d<=60;}).sort(function(a,b){return a.d-b.d;});
+  if(!a.length)return '';
+  return '<dt>'+T('Deine Funde','Your finds')+'</dt><dd>'+a.slice(0,4).map(function(x){return '<b>'+esc(x.f.o.concat(x.f.t?[x.f.t]:[]).join(', '))+'</b> <span class="hint">'+km(x.d)+'</span>';}).join(' · ')+(a.length>4?' <span class="hint">+'+(a.length-4)+'</span>':'')+'</dd>';};
 function mLoad(){try{return JSON.parse(localStorage.getItem(KEY)||'[]');}catch(e){return [];}}
 function mSave(a){try{localStorage.setItem(KEY,JSON.stringify(a));}catch(e){}}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
@@ -435,7 +440,9 @@ function mDraw(){var a=mLoad(),ol=document.getElementById('m-list'),g=document.g
     var b=document.createElement('button');b.className='btn';b.type='button';b.textContent=T('Löschen','Delete');b.setAttribute('aria-label',T('Fund löschen: ','Delete find: ')+f.o.join(', '));
     b.addEventListener('click',function(){var x=mLoad();x.splice(i,1);mSave(x);mDraw();msg(T('Fund gelöscht.','Find deleted.'),1);});
     li.appendChild(b);ol.appendChild(li);
-    el('circle',{cx:X(f.lon),cy:Y(f.lat),r:1.3,'class':'mein'},g);});
+    el('circle',{cx:X(f.lon),cy:Y(f.lat),r:1.3,'class':'mein'},g);
+    var nm=f.o.concat(f.t?[f.t]:[]);var tx=el('text',{x:X(f.lon)+2,y:Y(f.lat)+1,'class':'mein-n'},g);tx.textContent=nm[0]+(nm.length>1?' +'+(nm.length-1):'');});
+  if(window.__ro) window.__ro();
   document.getElementById('m-n').textContent=a.length;document.getElementById('m-empty').hidden=a.length>0;
   document.getElementById('m-exp').hidden=!a.length;document.getElementById('m-clear').hidden=!a.length;
   document.getElementById('m-send').innerHTML=a.length?(DISCORD?T('Schick den Text in den <a href="'+esc(DISCORD)+'" target="_blank" rel="noopener">Discord-Kanal für Nyx-Funde</a>.','Post the text in the <a href="'+esc(DISCORD)+'" target="_blank" rel="noopener">Discord channel for Nyx finds</a>.'):T('Schick den Text oder die Datei an Robert, z. B. über Discord.','Send the text or the file to Robert, e.g. via Discord.'))+' '+T('Der Text enthält keinen Namen und keine Kontodaten.','The text contains no name and no account data.'):'';}
