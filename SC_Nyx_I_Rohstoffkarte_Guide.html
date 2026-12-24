@@ -186,6 +186,7 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);fon
 .btnrow{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0}
 .gpos{fill:#ff9f43;stroke:#2a1600;stroke-width:.25}
 .gpos.alt{fill-opacity:.35;stroke-opacity:.35}
+.gpos.weg{fill:#9aa4b2;fill-opacity:.7;stroke:none}
 .gpos-ring{fill:none;stroke:#ff9f43;stroke-width:.5}
 .gpos-n{font:700 3px var(--mono);fill:#ff9f43;paint-order:stroke;stroke:#000;stroke-width:.6}
 .pos{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:10px 0 4px}
@@ -262,7 +263,9 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);fon
         <h3><span class="de">Positionen aus dem Spiel</span><span class="en">Positions from the game</span></h3>
         <p class="hint" id="p-st"></p>
         <button class="btn" id="p-con" type="button"></button>
+        <div class="ck" id="p-wl" style="margin-top:6px;display:none"><label><input type="checkbox" id="p-weg"> <span class="de">auch Wegpunkte zeigen (/showlocation ohne Fund-Taste)</span><span class="en">show waypoints too (/showlocation without the find key)</span></label></div>
         <ol class="mlist plist" id="p-list"></ol>
+        <p class="hint"><span class="de">Die Datei schreibt der <a href="https://jaegerfeld.github.io/StarCitizen-Handels-Planer/SC_Kontostand_Rekorder.zip">Kontostand-Rekorder</a> ab Fassung 3.1.0, wenn du dort „Positionen erfassen“ einschaltest. Fund-Taste: Strg+Alt+Umschalt+F kurz vor /showlocation.</span><span class="en">The file is written by the <a href="https://jaegerfeld.github.io/StarCitizen-Handels-Planer/SC_Balance_Recorder.zip">balance recorder</a> from version 3.1.0 when you turn on “capture positions” there. Find key: Ctrl+Alt+Shift+F shortly before /showlocation.</span></p>
       </div>
       <div class="co2">
         <label class="f"><span><span class="de">Breite</span><span class="en">Latitude</span></span><input type="text" id="m-lat" inputmode="decimal" autocomplete="off" spellcheck="false"></label>
@@ -467,9 +470,12 @@ document.getElementById('m-clear').addEventListener('click',function(){var n=mLo
   mSave([]);mDraw();msg(T('Alle gemerkten Funde gelöscht.','All saved finds deleted.'),1);});
 mDraw();mCheck();
 var _sl=setLang;setLang=function(l){_sl(l);mDraw();mCheck();};
-// ---- positions from the game: positionen_nyx1.json written by ort_protokoll.py (/showlocation, converted) ----
+// ---- positions from the game: positionen_nyx1.json written by the balance recorder 3.1.0+ (/showlocation, converted; k = fund | weg) ----
 var PK='nx1_pos_erledigt', PO={h:null,ok:false,list:[],key:'',cur:null,cnt:0,err:''};
-var pSt=document.getElementById('p-st'), pCon=document.getElementById('p-con'), pList=document.getElementById('p-list');
+var pSt=document.getElementById('p-st'), pCon=document.getElementById('p-con'), pList=document.getElementById('p-list'), pWeg=document.getElementById('p-weg'), pWl=document.getElementById('p-wl');
+try{pWeg.checked=localStorage.getItem('nx1_pos_weg')==='1';}catch(e){}
+pWeg.addEventListener('change',function(){try{localStorage.setItem('nx1_pos_weg',pWeg.checked?'1':'0');}catch(e){}pDraw();});
+function pFund(p){return p.k!=='weg';}
 function pDb(){return new Promise(function(res,rej){var r=indexedDB.open('nx1_pos',1);r.onupgradeneeded=function(){r.result.createObjectStore('h');};r.onsuccess=function(){res(r.result);};r.onerror=function(){rej(r.error);};});}
 function pGet(){return pDb().then(function(db){return new Promise(function(res){var q=db.transaction('h').objectStore('h').get('f');q.onsuccess=function(){res(q.result||null);};q.onerror=function(){res(null);};});}).catch(function(){return null;});}
 function pPut(h){return pDb().then(function(db){db.transaction('h','readwrite').objectStore('h').put(h,'f');}).catch(function(){});}
@@ -478,19 +484,22 @@ function pMark(u){var d=pDone();if(d.indexOf(u)<0){d.push(u);d=d.slice(-1000);tr
 function pAge(u){var m=Math.round((Date.now()/1000-u)/60);return m<1?T('gerade eben','just now'):m<60?T('vor '+m+' min',m+' min ago'):T('vor '+Math.round(m/60)+' h',Math.round(m/60)+' h ago');}
 function pTime(u){var d=new Date(u*1000);return ('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
 function pStatus(){
-  if(!window.showOpenFilePicker){pSt.textContent=T('Geht nur in Chrome oder Edge: Dort kann die Karte die Positionen lesen, die das Ortsprotokoll aus /showlocation schreibt.','Only works in Chrome or Edge: there the map can read the positions the location log writes from /showlocation.');pCon.hidden=true;return;}
+  if(!window.showOpenFilePicker){pSt.textContent=T('Geht nur in Chrome oder Edge: Dort kann die Karte die Positionen lesen, die der Kontostand-Rekorder aus /showlocation schreibt.','Only works in Chrome or Edge: there the map can read the positions the balance recorder writes from /showlocation.');pCon.hidden=true;return;}
   pCon.hidden=false;
-  if(!PO.h){pSt.textContent=T('Drück im Spiel /showlocation – mit laufendem Ortsprotokoll erscheint die Stelle hier und auf der Karte. Einmal verbinden: Datei positionen_nyx1.json im Ordner Ortsprotokoll.','Press /showlocation in the game – with the location log running, the spot appears here and on the map. Connect once: file positionen_nyx1.json in the Ortsprotokoll folder.');pCon.textContent=T('Positionsdatei verbinden …','Connect position file …');return;}
+  if(!PO.h){pSt.textContent=T('Drück im Spiel /showlocation – mit laufendem Rekorder erscheint die Stelle hier und auf der Karte. Einmal verbinden: Datei positionen_nyx1.json, sie liegt neben kontostand.jsonl (meist StarCitizen\\SC-Cockpit).','Press /showlocation in the game – with the recorder running, the spot appears here and on the map. Connect once: file positionen_nyx1.json, next to kontostand.jsonl (usually StarCitizen\\SC-Cockpit).');pCon.textContent=T('Positionsdatei verbinden …','Connect position file …');return;}
   if(!PO.ok){pSt.textContent=T('Verbunden war: '+PO.h.name+'. Der Browser fragt nach jedem Neustart einmal nach.','Was connected: '+PO.h.name+'. The browser asks once after each restart.');pCon.textContent=T('Wieder verbinden','Reconnect');return;}
   var n=PO.list.length, l=PO.list[n-1];
   pSt.textContent=PO.err||(T('Verbunden: ','Connected: ')+PO.h.name+' · '+(l?T('letzte Position ','last position ')+pAge(l.u):T('noch keine Position','no position yet')));
   pCon.textContent=T('Andere Datei …','Other file …');}
 function pDraw(){var g=document.getElementById('g-p'),d=pDone(),now=Date.now()/1000;g.innerHTML='';pList.innerHTML='';
-  var vis=PO.list.filter(function(p){return d.indexOf(p.u)<0;}), newest=vis[vis.length-1];
-  vis.forEach(function(p){var neu=now-p.u<600;el('circle',{cx:X(p.lon),cy:Y(p.lat),r:p===newest?1.5:1.1,'class':'gpos'+(neu||p===newest?'':' alt')},g);});
+  PO.list.forEach(function(p,i){if(!p.n)p.n=i+1;});
+  var weg=PO.list.filter(function(p){return !pFund(p);});pWl.style.display=weg.length?'':'none';
+  var vis=PO.list.filter(function(p){return d.indexOf(p.u)<0&&(pFund(p)||pWeg.checked);}), funde=vis.filter(pFund), newest=funde[funde.length-1];
+  vis.forEach(function(p){if(pFund(p))return;el('circle',{cx:X(p.lon),cy:Y(p.lat),r:.7,'class':'gpos weg'},g);});
+  funde.forEach(function(p){var neu=now-p.u<600;el('circle',{cx:X(p.lon),cy:Y(p.lat),r:p===newest?1.5:1.1,'class':'gpos'+(neu||p===newest?'':' alt')},g);});
   if(newest){el('circle',{cx:X(newest.lon),cy:Y(newest.lat),r:3,'class':'gpos-ring'},g);var tx=el('text',{x:X(newest.lon)+3.4,y:Y(newest.lat)+1,'class':'gpos-n'},g);tx.textContent=newest.n;}
   vis.slice(-6).reverse().forEach(function(p){var li=document.createElement('li');if(p===newest)li.className='neu';
-    li.innerHTML='<div><b>'+T('Nr. ','No. ')+p.n+' · '+pTime(p.u)+'</b><br><span class="mono">'+deg(p.lat)+' / '+deg(p.lon)+' · '+T('Höhe ','alt. ')+p.alt+' m</span></div>';
+    li.innerHTML='<div><b>'+T('Nr. ','No. ')+p.n+' · '+pTime(p.u)+(pFund(p)?'':' · '+T('Wegpunkt','waypoint'))+'</b><br><span class="mono">'+deg(p.lat)+' / '+deg(p.lon)+' · '+T('Höhe ','alt. ')+p.alt+' m</span></div>';
     var w=document.createElement('div');w.style.display='flex';w.style.gap='6px';
     var a=document.createElement('button');a.className='btn';a.type='button';a.textContent=T('Übernehmen','Use');a.setAttribute('aria-label',T('Position Nr. '+p.n+' übernehmen','Use position no. '+p.n));
     a.addEventListener('click',function(){PO.cur=p.u;PO.cnt=mLoad().length;setPin([p.lat,p.lon]);mSet([p.lat,p.lon]);
@@ -502,7 +511,7 @@ function pDraw(){var g=document.getElementById('g-p'),d=pDone(),now=Date.now()/1
 function pRead(){if(!PO.h||!PO.ok)return;
   PO.h.getFile().then(function(f){var k=f.lastModified+':'+f.size;if(k===PO.key){pStatus();return;}PO.key=k;return f.text().then(function(s){
     try{var d=JSON.parse(s);if(d.format!=='nyx1-positionen')throw 0;PO.list=(d.p||[]).filter(function(p){return isFinite(p.lat)&&isFinite(p.lon)&&isFinite(p.u);});PO.err='';}
-    catch(e){PO.err=T('Die Datei ist keine Positionsdatei des Ortsprotokolls (positionen_nyx1.json).','The file is not a position file of the location log (positionen_nyx1.json).');}
+    catch(e){PO.err=T('Die Datei ist keine Positionsdatei (positionen_nyx1.json).','The file is not a position file (positionen_nyx1.json).');}
     pDraw();});}).catch(function(){PO.ok=false;pStatus();});}
 pCon.addEventListener('click',function(){
   if(PO.h&&!PO.ok){PO.h.requestPermission({mode:'read'}).then(function(r){PO.ok=r==='granted';PO.key='';pRead();pStatus();});return;}
