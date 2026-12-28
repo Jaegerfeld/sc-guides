@@ -242,7 +242,8 @@ var STAT={cool:['Kühlung','Cooling',''],power:['Energie','Power',''],hp:['Schil
 var COLS={WeaponGun:['dps','alpha','range'],MissileLauncher:['missiles'],Missile:['mdmg','seek','mspeed'],Shield:['hp','regen','pwr'],
   PowerPlant:['power','em','dur'],Cooler:['cool','pwr','ir'],QuantumDrive:['qspeed','spool','pwr'],Radar:['pwr','em'],JumpDrive:[],LifeSupportGenerator:[]};
 var NOGRADE={WeaponGun:1,MissileLauncher:1,Missile:1};
-var CLS={Military:['Militär','Military'],Industrial:['Industrie','Industrial'],Civilian:['Zivil','Civilian'],Stealth:['Tarnung','Stealth'],Competition:['Wettkampf','Competition']};
+// Klassen heißen auch im deutschen Spiel englisch (Robert 28.12.2026)
+var CLS={};
 var type='Shield', openId=null, focusShip=null;
 function T(de,en){return lang==='en'?en:de;}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
