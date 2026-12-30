@@ -1,0 +1,341 @@
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MISC Pelican</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oxanium:wght@500;600;700&family=Barlow:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap">
+<style>
+:root{
+  --bg:#eef1ee; --panel:#ffffff; --panel2:#e5ebe5; --line:#c9d4cb;
+  --ink:#111812; --dim:#5c685e; --acid:#2f8f3a; --acid-bd:#3aa346;
+  --danger:#b3301f; --danger-bg:#f3dcd6; --intel:#256fb0; --intel-bg:#dbe8f4;
+  --stripe:rgba(47,143,58,.15);
+  --shadow:0 1px 0 rgba(0,0,0,.04), 0 8px 24px rgba(20,50,25,.09);
+  --sans:'Barlow',system-ui,sans-serif; --disp:'Oxanium',system-ui,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0b0f0c; --panel:#141b16; --panel2:#0f1511; --line:#28352c; --ink:#e6efe8; --dim:#9db0a2;
+    --acid:#6fe36a; --acid-bd:#3f8f3f; --danger:#f0563a; --danger-bg:#2a1310;
+    --intel:#5aa6f0; --intel-bg:#0f1f2e;
+    --stripe:rgba(111,227,106,.10); --shadow:0 1px 0 rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.55);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0b0f0c; --panel:#141b16; --panel2:#0f1511; --line:#28352c; --ink:#e6efe8; --dim:#9db0a2;
+  --acid:#6fe36a; --acid-bd:#3f8f3f; --danger:#f0563a; --danger-bg:#2a1310;
+  --intel:#5aa6f0; --intel-bg:#0f1f2e;
+  --stripe:rgba(111,227,106,.10); --shadow:0 1px 0 rgba(0,0,0,.3), 0 12px 30px rgba(0,0,0,.55);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.55}
+.wrap{max-width:960px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--disp);text-wrap:balance;line-height:1.1;margin:0;font-weight:600;letter-spacing:.01em}
+a{color:var(--acid)}
+:focus-visible{outline:2px solid var(--acid);outline-offset:2px;border-radius:3px}
+.mono{font-family:var(--mono)}
+
+.hazard{height:10px;background:repeating-linear-gradient(45deg,var(--acid-bd) 0 16px,transparent 16px 32px);opacity:.85}
+
+header{background:var(--panel2);border-bottom:1px solid var(--line);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 84% -25%,var(--stripe),transparent 60%);pointer-events:none}
+.head-in{padding:26px 0 24px;position:relative;z-index:1}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--acid);display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+h1{font-family:var(--disp);font-size:clamp(30px,6vw,54px);font-weight:700;text-transform:uppercase;margin:8px 0 6px;letter-spacing:.02em}
+.lede{color:var(--dim);font-size:clamp(15px,2.3vw,18px);max-width:62ch;font-weight:500}
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:14px;flex-wrap:wrap}
+.controls{display:flex;gap:8px}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:var(--panel)}
+.seg button{font-family:var(--mono);font-size:12px;font-weight:700;letter-spacing:.05em;background:transparent;border:0;color:var(--dim);padding:7px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--acid);color:#04170a}
+
+.readout{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:22px 0}
+.ro{background:var(--panel);padding:13px 15px}
+.ro .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+.ro .v{font-family:var(--disp);font-size:18px;font-weight:600;margin-top:3px}
+.ro .v.pay{color:var(--acid)}
+
+section{padding:30px 0;border-top:1px solid var(--line)}
+.sec-h{display:flex;align-items:baseline;gap:12px;margin-bottom:16px}
+.sec-h .idx{font-family:var(--mono);font-size:13px;font-weight:700;color:var(--acid);border:1px solid var(--acid-bd);border-radius:6px;padding:2px 8px;flex:none}
+h2{font-size:clamp(21px,3.4vw,28px)}
+.sec-h p{margin:4px 0 0;color:var(--dim);font-size:14px}
+p{margin:0 0 12px}
+.prose{max-width:66ch}
+
+.grid{display:grid;gap:14px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 17px;box-shadow:var(--shadow)}
+.card h3{font-size:16px;margin-bottom:9px;display:flex;gap:9px;align-items:center}
+.card p{margin:0;color:var(--dim);font-size:14px}
+
+.check{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px}
+.check li{display:flex;gap:11px;align-items:flex-start;font-size:14.5px}
+.check li::before{content:"▣";color:var(--acid);font-size:14px;line-height:1.5;flex:none}
+.check .must::before{content:"◆";color:var(--danger)}
+.check b{font-weight:600}
+.check small{display:block;color:var(--dim);font-size:12.5px;line-height:1.4}
+
+.phase{display:grid;grid-template-columns:auto 1fr;gap:18px;padding:18px 0;border-top:1px dashed var(--line)}
+.phase:first-of-type{border-top:0}
+.pnum{font-family:var(--disp);font-weight:700;font-size:28px;color:var(--acid);line-height:1;width:2.2ch;text-align:right}
+.pnum small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.06em;color:var(--dim);margin-top:6px;font-weight:500}
+.pbody h3{font-size:18px;margin-bottom:4px}
+.pobj{font-family:var(--mono);font-size:11.5px;letter-spacing:.05em;color:var(--intel);text-transform:uppercase;margin-bottom:10px}
+.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:7px}
+.steps li{font-size:14.5px}
+.steps li::marker{color:var(--acid);font-family:var(--mono);font-weight:700}
+
+.callout{border-left:4px solid var(--acid);background:var(--panel2);border-radius:0 9px 9px 0;padding:11px 14px;margin:12px 0;font-size:13.8px}
+.callout.danger{border-left-color:var(--danger);background:var(--danger-bg)}
+.callout.intel{border-left-color:var(--intel);background:var(--intel-bg)}
+.callout .lbl{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;display:block;margin-bottom:3px}
+.callout.danger .lbl{color:var(--danger)} .callout.intel .lbl{color:var(--intel)} .callout .lbl.acid{color:var(--acid)}
+
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:460px}
+th,td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);background:var(--panel2)}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:nth-child(even){background:var(--panel2)}
+td .n{font-family:var(--mono);font-weight:700;color:var(--acid)}
+
+.traps{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.trap{background:var(--danger-bg);border:1px solid var(--line);border-left:4px solid var(--danger);border-radius:0 9px 9px 0;padding:12px 14px}
+.trap>b{font-family:var(--disp);font-weight:600;font-size:14.5px;display:block;margin-bottom:3px}
+.trap span{font-size:13px;color:var(--dim)}
+
+.src{font-size:13px;color:var(--dim);display:flex;flex-direction:column;gap:6px}
+footer{border-top:1px solid var(--line);padding:22px 0 40px;color:var(--dim);font-size:12.5px}
+.disc{font-family:var(--mono);font-size:11px;letter-spacing:.03em;background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin-top:14px}
+
+.en{display:none!important}
+[data-lang="en"] .de{display:none!important}
+[data-lang="en"] .en{display:revert!important}
+[data-lang="en"] .check small.en{display:block!important}
+@media (max-width:620px){.phase{gap:12px}.pnum{font-size:22px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{.backlink{display:none!important}}
+</style>
+<style>
+td.num{font-family:var(--mono);text-align:right;white-space:nowrap}
+.st{font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;padding:2px 7px;border-radius:5px;white-space:nowrap}
+.st.live{background:var(--acid);color:#04170a}
+.st.soon{border:1px solid var(--line);color:var(--dim)}
+@media print{.sec-h{break-after:avoid}.phase,.card,.trap,.callout,tr{break-inside:avoid}}
+</style>
+
+<div class="hazard"></div>
+<header>
+  <a class="backlink" href="index.html" style="display:inline-block;margin:0 0 14px;font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)">&larr; <span class="de">Zum Index</span><span class="en">Back to index</span></a>
+  <span class="dl" style="float:right;font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)"><span class="de">Download: <a href="pdf/SC_MISC_Pelican_Guide.pdf" style="font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)">PDF (DE)</a> · <a href="pdf/SC_MISC_Pelican_Guide_EN.pdf" style="font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)">PDF (EN)</a></span><span class="en">Download: <a href="pdf/SC_MISC_Pelican_Guide_EN.pdf" style="font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)">PDF (EN)</a> · <a href="pdf/SC_MISC_Pelican_Guide.pdf" style="font-size:13px;font-weight:600;letter-spacing:.04em;text-decoration:none;color:var(--accent,currentColor)">PDF (DE)</a></span></span>
+  <div class="wrap head-in">
+    <div class="eyebrow"><span>🛻</span> <span class="de">MISC · Bodenfahrzeug · Belohnung aus einem Auftrag</span><span class="en">MISC · Ground vehicle · Contract reward</span></div>
+    <h1>MISC Pelican</h1>
+    <p class="lede">
+      <span class="de">Neu in Alpha 5.0: der kleine Pritschenwagen von MISC. Es gibt ihn nur als Belohnung des Hockrow-Auftrags „Tools Stolen from Teach's“. Hier steht, welchen Ruf du dafür brauchst, wie du ihn am schnellsten sammelst, wie der Auftrag abläuft und was der Pelican kann.</span>
+      <span class="en">New in Alpha 5.0: MISC's small pickup truck. It is only available as the reward of the Hockrow contract “Tools Stolen from Teach's”. This guide covers the reputation you need, the fastest way to earn it, how the contract works and what the Pelican can do.</span>
+    </p>
+    <div class="topbar">
+      <div class="eyebrow mono" style="letter-spacing:.12em"><span class="de">3 Ruf-Bedingungen · 1 Auftrag · einmalig</span><span class="en">3 reputation gates · 1 contract · once only</span></div>
+      <div class="controls">
+        <div class="seg" role="group" aria-label="Sprache / Language"><button id="de" aria-pressed="true">DE</button><button id="en" aria-pressed="false">EN</button></div>
+        <div class="seg" role="group" aria-label="Theme"><button id="t-light" aria-pressed="false" title="Hell">☀</button><button id="t-dark" aria-pressed="false" title="Dunkel">☾</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="readout" aria-label="Fahrzeugdaten">
+    <div class="ro"><div class="k"><span class="de">Rolle</span><span class="en">Role</span></div><div class="v"><span class="de">Leichte Fracht</span><span class="en">Light freight</span></div></div>
+    <div class="ro"><div class="k">Crew</div><div class="v">1</div></div>
+    <div class="ro"><div class="k"><span class="de">Ladefläche</span><span class="en">Cargo bed</span></div><div class="v">2 SCU</div></div>
+    <div class="ro"><div class="k"><span class="de">Bezug</span><span class="en">Source</span></div><div class="v"><span class="de">nur Auftrag</span><span class="en">contract only</span></div></div>
+    <div class="ro"><div class="k">Status</div><div class="v pay">5.0 LIVE</div></div>
+  </div>
+
+  <section style="border-top:0;padding-top:6px">
+    <div class="prose">
+      <p class="de"><b>Kurz gesagt:</b> Du brauchst <b>Veteran Contractor bei Hockrow</b> und <b>Head Contractor bei der Mercenary Guild und der Interstellar Transport Guild</b>. Dann nimmst du am Karriere-Board der Mercenary Guild den Auftrag „Tools Stolen from Teach's“ an, holst einen Werkzeugkoffer aus einem feindlichen Gelände und legst ihn in einen Abgabe-Spind bei Teach's Ship Shop in Levski. Der Pelican landet an deiner Heimatstation. Den Auftrag gibt es <b>nur einmal</b>.</p>
+      <p class="en"><b>In short:</b> you need <b>Veteran Contractor with Hockrow</b> and <b>Head Contractor with both the Mercenary Guild and the Interstellar Transport Guild</b>. Then take the contract “Tools Stolen from Teach's” from the Mercenary Guild career board, fetch a tool case from a hostile compound and put it into a delivery locker at Teach's Ship Shop in Levski. The Pelican is sent to your home location. The contract can be done <b>only once</b>.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="idx">01</span><div><h2><span class="de">Voraussetzungen</span><span class="en">Requirements</span></h2><p><span class="de">Alle drei müssen gleichzeitig erfüllt sein (Spieldaten 5.0).</span><span class="en">All three must be met at the same time (5.0 game data).</span></p></div></div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th><span class="de">Ruf bei</span><span class="en">Reputation with</span></th><th><span class="de">Mindestrang</span><span class="en">Minimum rank</span></th><th style="text-align:right"><span class="de">Punkte</span><span class="en">Points</span></th><th><span class="de">Wofür</span><span class="en">What for</span></th></tr></thead>
+        <tbody>
+          <tr><td><b>Hockrow Agency</b></td><td>Veteran Contractor</td><td class="num">4.800</td><td><span class="de">Auftraggeber; gilt bis Elite Contractor</span><span class="en">contract giver; valid up to Elite Contractor</span></td></tr>
+          <tr><td><b>Mercenary Guild</b></td><td>Head Contractor</td><td class="num">5.050</td><td><span class="de">Gilde, an deren Board der Auftrag hängt</span><span class="en">guild whose board carries the contract</span></td></tr>
+          <tr><td><b>Interstellar Transport Guild</b></td><td>Head Contractor</td><td class="num">5.050</td><td><span class="de">zweite Gilden-Bedingung</span><span class="en">second guild gate</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout intel"><span class="lbl"><span class="de">Gilden-Ränge</span><span class="en">Guild ranks</span></span><span class="de">Beide Gilden haben dieselbe Leiter: Applicant 0 · Jr. Contractor 650 · Contractor 1.550 · Sr. Contractor 2.600 · Veteran Contractor 3.750 · Head Contractor 5.050. Hockrow: Jr. 350 · Contractor 750 · Sr. 1.650 · Veteran 4.800.</span><span class="en">Both guilds share one ladder: Applicant 0 · Jr. Contractor 650 · Contractor 1,550 · Sr. Contractor 2,600 · Veteran Contractor 3,750 · Head Contractor 5,050. Hockrow: Jr. 350 · Contractor 750 · Sr. 1,650 · Veteran 4,800.</span></div>
+    <p style="font-size:13.5px;color:var(--dim)"><span class="de">Gildenruf gibt es nicht direkt, sondern über Aufträge bestimmter Firmen: <b>Mercenary Guild</b> über Hockrow, Eckhart Security, Northrock Service Group und die Bounty Hunters Guild; <b>Transport Guild</b> über Covalex, FTL Courier, Ling Family Hauling und Red Wind Linehaul. Ein Auftrag bringt je nach Stufe 50 bis 300 Gildenruf.</span><span class="en">Guild reputation is not earned directly but through contracts from certain companies: <b>Mercenary Guild</b> via Hockrow, Eckhart Security, Northrock Service Group and the Bounty Hunters Guild; <b>Transport Guild</b> via Covalex, FTL Courier, Ling Family Hauling and Red Wind Linehaul. A contract pays 50 to 300 guild reputation depending on its tier.</span></p>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="idx">02</span><div><h2><span class="de">Ruf sammeln</span><span class="en">Earning the reputation</span></h2><p><span class="de">Zwei getrennte Wege, zusammen rund 48 Aufträge ab null. Werte aus den Spieldaten 5.0.</span><span class="en">Two separate tracks, about 48 contracts from zero in total. Values from the 5.0 game data.</span></p></div></div>
+
+    <h3 style="margin:4px 0 10px;font-size:17px"><span class="de">Weg A · Hockrow und Mercenary Guild zugleich (25 Aufträge)</span><span class="en">Track A · Hockrow and Mercenary Guild together (25 contracts)</span></h3>
+    <p class="prose" style="font-size:14.5px"><span class="de">Hockrow-Aufträge am Board der Mercenary Guild zahlen Ruf bei <b>beiden</b>. Darum zuerst diesen Weg: Hockrow ist damit nebenbei erledigt.</span><span class="en">Hockrow contracts on the Mercenary Guild board pay reputation with <b>both</b>. Do this track first: it covers Hockrow along the way.</span></p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>#</th><th><span class="de">Auftrag (Board)</span><span class="en">Contract (board)</span></th><th><span class="de">frei ab</span><span class="en">unlocks at</span></th><th style="text-align:right">Hockrow</th><th style="text-align:right">Merc. Guild</th></tr></thead>
+        <tbody>
+          <tr><td class="num">11×</td><td>Stolen Item Recovery <span class="de">(oder Return Stolen Goods to Owner, Regional)</span><span class="en">(or Return Stolen Goods to Owner, Regional)</span></td><td><span class="de">sofort</span><span class="en">from the start</span></td><td class="num">+175</td><td class="num">+150</td></tr>
+          <tr><td class="num">11×</td><td>Retrieve Ransomed Goods <span class="de">(Global)</span><span class="en">(Global)</span></td><td>Hockrow Jr. Contractor + Guild Contractor (1.550)</td><td class="num">+400</td><td class="num">+200</td></tr>
+          <tr><td class="num">3×</td><td>Shadow Server Virus Upload <span class="de">oder Recover High-Value Item (Global)</span><span class="en">or Recover High-Value Item (Global)</span></td><td>Hockrow Sr. Contractor + Guild Veteran (3.750)</td><td class="num">+400</td><td class="num">+400</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12.5px;color:var(--dim);margin-top:8px"><span class="de">Rechnung: 11 × 150 = 1.650 → 11 × 200 = 2.200 (zusammen 3.850) → 3 × 400 = 1.200 → <b>5.050 Gildenruf</b>. Hockrow liegt dann bei 1.925 + 4.400 + 1.200 = <b>7.525</b>, also über 4.800. „Recover High-Value Item“ gibt es auch als Local-Auftrag; der zahlt nur +50 Hockrow und +100 Gilde.</span><span class="en">Math: 11 × 150 = 1,650 → 11 × 200 = 2,200 (3,850 in total) → 3 × 400 = 1,200 → <b>5,050 guild reputation</b>. Hockrow is then at 1,925 + 4,400 + 1,200 = <b>7,525</b>, above 4,800. “Recover High-Value Item” also exists as a Local contract, which pays only +50 Hockrow and +100 guild.</span></p>
+
+    <h3 style="margin:22px 0 10px;font-size:17px"><span class="de">Weg B · Interstellar Transport Guild (23 Aufträge)</span><span class="en">Track B · Interstellar Transport Guild (23 contracts)</span></h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>#</th><th><span class="de">Auftrag (Firma)</span><span class="en">Contract (company)</span></th><th><span class="de">frei ab</span><span class="en">unlocks at</span></th><th style="text-align:right">Transport Guild</th></tr></thead>
+        <tbody>
+          <tr><td class="num">13×</td><td>Large Supply Delivery to Planet · Large Multi-Delivery Supply Run · Large Mining Supplies Delivery Off-World <span class="de">(Covalex)</span><span class="en">(Covalex)</span></td><td><span class="de">sofort</span><span class="en">from the start</span></td><td class="num">+200</td></tr>
+          <tr><td class="num">10×</td><td>Large Multi-Pickup Construction Run <span class="de">(Covalex, Global)</span><span class="en">(Covalex, Global)</span></td><td>Guild Sr. Contractor (2.600)</td><td class="num">+250</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p style="font-size:12.5px;color:var(--dim);margin-top:8px"><span class="de">Rechnung: 13 × 200 = 2.600 → 10 × 250 = 2.500 → <b>5.100</b>. Die großen Covalex-Frachten verlangen ein Schiff mit viel Laderaum; laut einem Community-Guide sind es 380 bis 465 SCU. Mit kleinem Schiff: kleine Covalex-Frachten, FTL-Kurieraufträge (Local) oder die Kisten-Suchaufträge von Red Wind (Local), je +100 – das sind dann rund doppelt so viele Läufe.</span><span class="en">Math: 13 × 200 = 2,600 → 10 × 250 = 2,500 → <b>5,100</b>. The large Covalex hauls need a ship with a lot of cargo space; a community guide gives 380 to 465 SCU. With a small ship: small Covalex hauls, FTL courier jobs (Local) or Red Wind's lost-box jobs (Local), +100 each – roughly twice as many runs.</span></p>
+
+    <div class="callout"><span class="lbl acid"><span class="de">Wo die Boards hängen</span><span class="en">Where the boards are</span></span><span class="de">Die Gilden-Aufträge stehen an den Karriere-Boards der Gildenhallen mit den Reitern Local, Regional, Global und Intra-System. Laut Community-Guide liegen die Gildenhallen auf Nyx I; nächste Station ist PSS Delta, Levski geht auch. Im Spiel prüfen.</span><span class="en">Guild contracts are on the career boards in the guild halls, with the tabs Local, Regional, Global and Intra-System. Per a community guide the guild halls are on Nyx I; the closest station is PSS Delta, Levski also works. Check in game.</span></div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="idx">03</span><div><h2><span class="de">Der Auftrag: Tools Stolen from Teach's</span><span class="en">The contract: Tools Stolen from Teach's</span></h2><p><span class="de">Hockrow Agency · Fallakte #RO4E57ES · Ermittler Arken Mallor.</span><span class="en">Hockrow Agency · case file #RO4E57ES · investigator Arken Mallor.</span></p></div></div>
+    <p class="prose"><span class="de">Der Werkstattleiter von Teach's Ship Shop, <b>Clarence Cleever</b>, hat einen Mechaniker entlassen; der hat seinen persönlichen Werkzeugsatz mitgenommen. Als Anreiz bietet Cleever einen Pelican, dessen Käufer nie aufgetaucht ist.</span><span class="en">The lead mechanic at Teach's Ship Shop, <b>Clarence Cleever</b>, fired a mechanic, who took his personal tool set with him. As an incentive Cleever offers a Pelican whose buyer never showed up.</span></p>
+
+    <div class="phase">
+      <div class="pnum">1<small><span class="de">ANNEHMEN</span><span class="en">ACCEPT</span></small></div>
+      <div class="pbody"><h3><span class="de">Am Board der Mercenary Guild</span><span class="en">At the Mercenary Guild board</span></h3>
+        <div class="pobj"><span class="de">Karriere-Board · Reiter Intra-System</span><span class="en">Career board · Intra-System tab</span></div>
+        <ol class="steps">
+          <li><span class="de">Der Auftrag erscheint <b>nicht im mobiGlas</b>, nur am Karriere-Board.</span><span class="en">The contract does <b>not appear in the mobiGlas</b>, only on the career board.</span></li>
+          <li><span class="de">Er erscheint erst, wenn alle drei Ruf-Bedingungen erfüllt sind.</span><span class="en">It only shows once all three reputation gates are met.</span></li>
+          <li><span class="de">Allein annehmen: Teilen geht nicht, und nur wer annimmt, bekommt den Pelican.</span><span class="en">Take it solo: it cannot be shared, and only the player who accepts it gets the Pelican.</span></li>
+        </ol></div>
+    </div>
+    <div class="phase">
+      <div class="pnum">2<small><span class="de">HOLEN</span><span class="en">FETCH</span></small></div>
+      <div class="pbody"><h3><span class="de">Cleever's Tool Set bergen</span><span class="en">Recover Cleever's Tool Set</span></h3>
+        <div class="pobj"><span class="de">Gelände einer feindlichen Gruppe · im selben System</span><span class="en">Hostile faction compound · same system</span></div>
+        <ol class="steps">
+          <li><span class="de">Das Ziel wählt das Spiel bei jedem Auftrag neu: ein Gelände (Compound) einer feindlich gesinnten Gruppe. Der Auftrag nennt die Adresse.</span><span class="en">The game picks the target anew for each contract: a compound of a hostile faction. The contract gives the address.</span></li>
+          <li><span class="de">Mit Gegnern rechnen; der Auftragstext warnt ausdrücklich davor. <b>Erst räumen, dann tragen</b>.</span><span class="en">Expect hostiles; the contract text warns about them. <b>Clear first, then carry</b>.</span></li>
+          <li><span class="de">Der Koffer heißt im Spiel <b>Cleever's Tool Set</b> und wird mit <b>beiden Händen</b> getragen – keine Waffe in der Hand.</span><span class="en">The case is called <b>Cleever's Tool Set</b> in game and is carried with <b>both hands</b> – no weapon in hand.</span></li>
+        </ol></div>
+    </div>
+    <div class="phase">
+      <div class="pnum">3<small><span class="de">ABGEBEN</span><span class="en">DELIVER</span></small></div>
+      <div class="pbody"><h3><span class="de">Teach's Ship Shop, Levski</span><span class="en">Teach's Ship Shop, Levski</span></h3>
+        <div class="pobj"><span class="de">Abgabe-Spind · Delamar</span><span class="en">Delivery locker · Delamar</span></div>
+        <ol class="steps">
+          <li><span class="de">Nach Levski fliegen und den Koffer in einen <b>Abgabe-Spind bei Teach's Ship Shop</b> legen.</span><span class="en">Fly to Levski and put the case into a <b>delivery locker at Teach's Ship Shop</b>.</span></li>
+          <li><span class="de">Der Auftrag zahlt <b>keine aUEC und keinen Ruf</b>, nur den Pelican.</span><span class="en">The contract pays <b>no aUEC and no reputation</b>, only the Pelican.</span></li>
+        </ol></div>
+    </div>
+    <div class="phase">
+      <div class="pnum">4<small><span class="de">ABHOLEN</span><span class="en">CLAIM</span></small></div>
+      <div class="pbody"><h3><span class="de">Pelican an der Heimatstation</span><span class="en">Pelican at your home location</span></h3>
+        <div class="pobj"><span class="de">Fahrzeugterminal · Heimatort</span><span class="en">Vehicle terminal · home location</span></div>
+        <ol class="steps">
+          <li><span class="de">Der Pelican wird an deinen <b>Heimatort</b> geschickt; die Meldung nennt Ort und Terminal.</span><span class="en">The Pelican is sent to your <b>home location</b>; the notification names the place and terminal.</span></li>
+          <li><span class="de">Dort am Schiffs- oder Fahrzeugterminal abrufen.</span><span class="en">Retrieve it there at the ship or vehicle terminal.</span></li>
+        </ol></div>
+    </div>
+  </section>
+
+  <section style="break-inside:avoid">
+    <div class="sec-h"><span class="idx">04</span><div><h2><span class="de">Datenblatt</span><span class="en">Data sheet</span></h2><p><span class="de">Spieldaten 5.0 (30.12.2026). Werte mit ◇ stammen aus einer Community-Datenbank und stehen nicht in den gelesenen Daten.</span><span class="en">5.0 game data (30 Dec 2026). Values marked ◇ come from a community database and are not in the data read.</span></p></div></div>
+    <div class="tablewrap">
+      <table>
+        <tbody>
+          <tr><td><span class="de">Hersteller · Rolle</span><span class="en">Maker · role</span></td><td class="num">MISC · <span class="de">Bodenfahrzeug, leichte Fracht</span><span class="en">ground vehicle, light freight</span></td></tr>
+          <tr><td><span class="de">Name</span><span class="en">Name</span></td><td class="num">PELICAN = Personal Equipment Loader Including Cargo And Necessities</td></tr>
+          <tr><td>Crew</td><td class="num">1 <span class="de">(nur Fahrersitz)</span><span class="en">(driver seat only)</span></td></tr>
+          <tr><td><span class="de">Ladefläche</span><span class="en">Cargo bed</span></td><td class="num">2 SCU <span class="de">offen · größte Kiste 2 SCU</span><span class="en">open · largest crate 2 SCU</span></td></tr>
+          <tr><td><span class="de">Staufach</span><span class="en">Storage</span></td><td class="num">0,1 SCU</td></tr>
+          <tr><td><span class="de">Panzerung</span><span class="en">Armor</span></td><td class="num">1.170 HP · <span class="de">Schaden</span><span class="en">damage</span> phys. 60 % / <span class="de">Energie</span><span class="en">energy</span> 40 % · <span class="de">Ablenkung</span><span class="en">deflection</span> 8 / 4</td></tr>
+          <tr><td><span class="de">Hülle · Masse</span><span class="en">Hull · mass</span></td><td class="num">◇ 6.700 HP · ◇ 24 t</td></tr>
+          <tr><td><span class="de">Tank</span><span class="en">Fuel</span></td><td class="num">5 SCU <span class="de">Wasserstoff</span><span class="en">hydrogen</span></td></tr>
+          <tr><td><span class="de">Komponenten</span><span class="en">Components</span></td><td class="num">Radix · Frost-Star SL · ComfortAir Lite · Denning · Adze</td></tr>
+          <tr><td><span class="de">Waffen · Schild</span><span class="en">Weapons · shield</span></td><td class="num"><span class="de">keine</span><span class="en">none</span></td></tr>
+          <tr><td><span class="de">Maße</span><span class="en">Size</span></td><td class="num"><span class="de">Begrenzungsrahmen</span><span class="en">bounding box</span> 2,5 × 3,5 × 2,2 m · ◇ 4,3 × 2,2 × 2,8 m</td></tr>
+          <tr><td><span class="de">Versicherung</span><span class="en">Insurance</span></td><td class="num">◇ Claim 2,2 min · <span class="de">Express</span><span class="en">expedite</span> 0,5 min (540 aUEC)</td></tr>
+          <tr><td><span class="de">Sonstiges</span><span class="en">Other</span></td><td class="num"><span class="de">Selbstzerstörung 20 s · bergbar · reparierbar</span><span class="en">self-destruct 20 s · salvageable · repairable</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid g2" style="margin-top:14px">
+      <div class="card"><h3>🧺 <span class="de">Ladefläche wechselbar</span><span class="en">Swappable cargo bed</span></h3><p><span class="de">Der Pelican ist eine Abwandlung des MISC RAPTOR, des Kehrfahrzeugs (ebenfalls neu in 5.0). Die „PELICAN Cargo Bed“ passt laut Spieltext auf beide; der Raptor trägt sonst einen Müllbehälter und Kehrbürsten.</span><span class="en">The Pelican is a variant of the MISC RAPTOR street sweeper (also new in 5.0). Per the game text the “PELICAN Cargo Bed” fits both; the Raptor otherwise carries a rubbish pod and brushes.</span></p></div>
+      <div class="card"><h3>🔫 <span class="de">Kein Waffenständer</span><span class="en">No weapon rack</span></h3><p><span class="de">Der Raptor hat einen Ständer für Multitool und Aufsätze, der Pelican laut Werksbestückung nicht.</span><span class="en">The Raptor has a rack for a multitool and attachments; the Pelican's stock loadout has none.</span></p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="idx">✕</span><div><h2><span class="de">Gut zu wissen</span><span class="en">Good to know</span></h2></div></div>
+    <div class="traps">
+      <div class="trap"><b><span class="de">Nur einmal</span><span class="en">Once only</span></b><span class="de">Den Auftrag gibt es pro Charakter einmal. Nicht abbrechen, bevor du den Koffer hast.</span><span class="en">The contract exists once per character. Don't abandon it before you have the case.</span></div>
+      <div class="trap"><b><span class="de">Beide Hände voll</span><span class="en">Both hands full</span></b><span class="de">Mit dem Koffer kannst du nicht schießen. Gelände räumen, Fahrzeug oder Schiff nah heranholen.</span><span class="en">You cannot shoot while carrying the case. Clear the area and bring your vehicle or ship close.</span></div>
+      <div class="trap"><b><span class="de">Heimatort prüfen</span><span class="en">Check your home location</span></b><span class="de">Der Pelican geht an den Heimatort. Laut Community lässt sich das Zuhause in Nyx I derzeit nicht voll setzen – vorher nachsehen, wo dein Heimatort steht.</span><span class="en">The Pelican goes to your home location. Per the community you currently cannot fully set your home on Nyx I – check where your home is set beforehand.</span></div>
+      <div class="trap"><b><span class="de">Kein Shop</span><span class="en">No shop</span></b><span class="de">In den Spieldaten 5.0 belohnt nur dieser eine Auftrag den Pelican. Einen Kaufpreis im Spiel nennt keine der geprüften Quellen.</span><span class="en">In the 5.0 game data only this one contract rewards the Pelican. None of the sources checked gives an in-game price.</span></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="idx">?</span><div><h2><span class="de">Noch offen</span><span class="en">Still open</span></h2><p><span class="de">Im Spiel zu prüfen.</span><span class="en">To check in game.</span></p></div></div>
+    <ul class="check">
+      <li><div><b><span class="de">Höchstgeschwindigkeit und Hülle</span><span class="en">Top speed and hull</span></b><small class="de">Stehen in der Fahrzeugdatei, nicht in den gelesenen Daten.</small><small class="en">These are in the vehicle file, not in the data read.</small></div></li>
+      <li><div><b><span class="de">Welche Schiffe ihn laden können</span><span class="en">Which ships can carry it</span></b><small class="de">Ob er in einen Cutter passt, ist in der Community umstritten.</small><small class="en">Whether it fits in a Cutter is disputed in the community.</small></div></li>
+      <li><div><b><span class="de">Frist und Abgabeort</span><span class="en">Time limit and drop-off</span></b><small class="de">Der Auftrag hat eine Frist, deren Länge nicht in den Daten steht. Der Text nennt Teach's in Levski, der Datensatz verlangt eine Station im niedrigen Orbit.</small><small class="en">The contract has a deadline whose length is not in the data. The text names Teach's in Levski, the data record asks for a low-orbit station.</small></div></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="sec-h"><span class="idx">↗</span><div><h2><span class="de">Quellen</span><span class="en">Sources</span></h2><p><span class="de">Stand 30.12.2026.</span><span class="en">As of 30 Dec 2026.</span></p></div></div>
+    <div class="src">
+      <span><span class="de">Spieldaten Alpha 5.0 LIVE (Game2.dcb, global.ini): Auftrag, Ruf-Bedingungen, Ruf je Auftrag, Fahrzeug und Bestückung.</span><span class="en">Alpha 5.0 LIVE game data (Game2.dcb, global.ini): contract, reputation gates, reputation per contract, vehicle and loadout.</span></span>
+      <a href="https://robertsspaceindustries.com/community-hub/post/star-citizen-misc-pelican-guide-how-to-get-it-mOp4U0QAxzVT0" target="_blank" rel="noopener">RSI Community Hub — <span class="de">MISC Pelican Guide (Community)</span><span class="en">MISC Pelican guide (community)</span> ↗</a>
+      <a href="https://www.citadelsc.com/en/ships/misc-raptor-cargo" target="_blank" rel="noopener">citadelsc — <span class="de">MISC Pelican, Werte 5.0 (◇)</span><span class="en">MISC Pelican, 5.0 stats (◇)</span> ↗</a>
+    </div>
+    <div class="disc"><span class="de">Inoffizielles Fan-Handbuch. Nicht mit Cloud Imperium Games verbunden. Stand: Patch 5.0 LIVE (12/2026), nicht im Spiel nachgespielt. Star Citizen® ist eine Marke von CIG. Alle Angaben ohne Gewähr.</span><span class="en">Unofficial fan handbook. Not affiliated with Cloud Imperium Games. As of patch 5.0 LIVE (12/2026), not played through in game. Star Citizen® is a trademark of CIG. All data without warranty.</span></div>
+  </section>
+</main>
+
+<footer class="wrap">
+  <span class="de">Feldhandbuch · MISC Pelican · o7</span>
+  <span class="en">Field handbook · MISC Pelican · o7</span>
+</footer>
+
+<script>
+(function(){
+  var root=document.documentElement, main=document.body;
+  function setLang(l){ main.setAttribute('data-lang',l);
+    document.getElementById('de').setAttribute('aria-pressed', l==='de');
+    document.getElementById('en').setAttribute('aria-pressed', l==='en');
+    root.setAttribute('lang', l); try{localStorage.setItem('pel_lang',l);}catch(e){}
+  }
+  document.getElementById('de').addEventListener('click',function(){setLang('de');});
+  document.getElementById('en').addEventListener('click',function(){setLang('en');});
+  var sl='de'; try{sl=((location.search.match(/[?&]lang=(de|en)\b/)||[])[1]||localStorage.getItem('pel_lang')||(/^de/i.test(navigator.language||'')?'de':'en'))||'de';}catch(e){} setLang(sl);
+  function setTheme(t){ if(t) root.setAttribute('data-theme',t); else root.removeAttribute('data-theme');
+    document.getElementById('t-light').setAttribute('aria-pressed', t==='light');
+    document.getElementById('t-dark').setAttribute('aria-pressed', t==='dark');
+    try{ t?localStorage.setItem('pel_theme',t):localStorage.removeItem('pel_theme'); }catch(e){}
+  }
+  document.getElementById('t-light').addEventListener('click',function(){ setTheme(root.getAttribute('data-theme')==='light'?null:'light'); });
+  document.getElementById('t-dark').addEventListener('click',function(){ setTheme(root.getAttribute('data-theme')==='dark'?null:'dark'); });
+  var st=null; try{st=localStorage.getItem('pel_theme');}catch(e){} if(st) setTheme(st);
+})();
+</script>
